@@ -131,7 +131,7 @@ SPTS.MOVE_SUB = "Movement/Jump"
 SPTS.SUB_OPTIONS = { "Fist + Move/Jump", "Fist Strength", "Movement/Jump", "Psychic", "Chain", "None" }   -- every option (each Main Train shows its own part)
 SPTS.SUB_FOR = { ["Body Toughness"] = true, Fist = true }   -- Main Train options that have a Sub Train
 SPTS.subTrain = "Fist + Move/Jump"
-SPTS.BUILD = "nocache 24"   -- (shown in the Estimate check lines in Logs: tells which file you are running)
+SPTS.BUILD = "nocache 26"   -- (shown in the Estimate check lines in Logs: tells which file you are running)
 -- which Sub Train options each Main Train has
 SPTS.SUB_BY_MAIN = {
 	["Body Toughness"] = { "Fist + Move/Jump", "Fist Strength", "Movement/Jump", "Psychic", "Chain", "None" },
@@ -139,10 +139,67 @@ SPTS.SUB_BY_MAIN = {
 }
 -- SPECIAL: these user ids see the [Main] tab as [Special]: everything is the same, only the Main / Sub Train lists change.
 -- the loader decides: getgenv().SPTS_SPECIAL = true -> [Special] version, anything else (or no loader) -> Normal version
-SPTS.SPECIAL = (function()
+-- SPECIAL KEY (Home > Special Key): W_Asaiya = 1 day, W_Altex = 1 week of the [Special] version WITH the Hidden toggle.
+-- Each key works once per Roblox account (UserId). Saved in special_key.json in the hub's folder:
+--   { ["<UserId>"] = { used = { W_Asaiya = true }, expires = <os.time()> } }
+-- (This is read here, early, because the Special / Normal choice below needs it before the rest of the hub is built.)
+SPTS.SPECIAL_KEYS = { W_Asaiya = 86400, W_Altex = 604800 }
+SPTS.RELOAD_URL = ""   -- the loader address: after a correct Special key the hub starts again through it. Empty = it says "execute the script again".
+do
+	local FILE = "special_key.json"
+	local DIR = "WORST - SPTS"
+	local HS = game:GetService("HttpService")
+	local uid = tostring(game:GetService("Players").LocalPlayer.UserId)
+	local envX = (typeof(getgenv) == "function" and getgenv()) or _G
+	local files = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
+	local function readAll()
+		local raw
+		if files then
+			local path = DIR .. "/" .. FILE
+			if isfile(path) then raw = readfile(path) end
+		else
+			raw = envX.WORSTHubStore and envX.WORSTHubStore[FILE]
+		end
+		local ok, d = pcall(function() return HS:JSONDecode(raw or "{}") end)
+		return (ok and type(d) == "table") and d or {}
+	end
+	local function writeAll(all)
+		local text = HS:JSONEncode(all)
+		if files then
+			if typeof(isfolder) == "function" and typeof(makefolder) == "function" and not isfolder(DIR) then makefolder(DIR) end
+			writefile(DIR .. "/" .. FILE, text)
+		else
+			envX.WORSTHubStore = envX.WORSTHubStore or {}
+			envX.WORSTHubStore[FILE] = text
+		end
+	end
+	function SPTS.specialExpires()
+		local rec = readAll()[uid]
+		local e = type(rec) == "table" and tonumber(rec.expires)
+		return (e and e > os.time()) and e or nil
+	end
+	-- returns true + the end time, or false + the reason
+	function SPTS.redeemSpecialKey(key)
+		key = tostring(key or ""):gsub("^%s+", ""):gsub("%s+$", "")
+		local dur = SPTS.SPECIAL_KEYS[key]
+		if not dur then return false, "Wrong key" end
+		local all = readAll()
+		local rec = type(all[uid]) == "table" and all[uid] or {}
+		rec.used = type(rec.used) == "table" and rec.used or {}
+		if rec.used[key] then return false, "This key was already used on this account" end
+		rec.used[key] = true
+		rec.expires = math.max(os.time(), tonumber(rec.expires) or 0) + dur
+		all[uid] = rec
+		if not pcall(writeAll, all) then return false, "Couldn't save the key" end
+		return true, rec.expires
+	end
+end
+SPTS.SPECIAL_LOADER = (function()
 	local ok, g = pcall(function() return (typeof(getgenv) == "function" and getgenv()) or _G end)
 	return ok and type(g) == "table" and g.SPTS_SPECIAL == true
 end)()
+SPTS.SPECIAL_BY_KEY = (not SPTS.SPECIAL_LOADER) and SPTS.specialExpires() ~= nil   -- (Special only because of a key: runs out)
+SPTS.SPECIAL = SPTS.SPECIAL_LOADER or SPTS.SPECIAL_BY_KEY
 SPTS.SPECIAL_MODES = { "Fist Strength", "Fist Weight", "Body Toughness", "Body Chains", "Psychic", "Movement Speed", "Jump Power" }
 -- [Special] Main Train -> the training it really is (its spots / stat)
 SPTS.SPECIAL_MAIN = {
@@ -1621,7 +1678,7 @@ end
 --   W_Uron  -> 1 day      W_Altex -> 1 week      (using a key while one is still running adds the time on top)
 -- Saved in hunt_key.json in the hub's folder: { ["<UserId>"] = { used = { W_Uron = true }, expires = <os.time()> } }
 -- Special users don't need a key. When the time runs out: the Hunt tab locks again and Auto Kill turns off.
-SPTS.HUNT_KEYS = { W_Uron = 86400, W_Altex = 604800 }
+SPTS.HUNT_KEYS = { W_Uron = 86400 }   -- (W_Altex is a SPECIAL key now: see SPTS.SPECIAL_KEYS)
 do
 	local KEY_FILE = "hunt_key.json"
 	local uid = tostring(player.UserId)
@@ -1697,6 +1754,84 @@ do
 					if currentTab == "Hunt" then setTab("Home") end
 				end
 				had = e ~= nil
+				task.wait(1)
+			end
+		end)
+	end
+
+	-- SPECIAL KEY POP-UP (Home > Special Key): a correct key saves the time, then the hub starts again as Special
+	function SPTS.askSpecialKey()
+		if window:FindFirstChild("WORST_SpecialKey") then return end
+		local function tw(o, props, t) TweenService:Create(o, TweenInfo.new(t or 0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), props):Play() end
+		local dim = new("TextButton", { Name = "WORST_SpecialKey", Size = UDim2.fromOffset(WINDOW_W, WINDOW_H),
+			BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 60 }, window)
+		corner(dim, UDim.new(0, 28))
+		tw(dim, { BackgroundTransparency = 0.45 }, 0.25)
+		local W, H = 520, 250
+		local panel = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 20),
+			Size = UDim2.fromOffset(W, H), BackgroundColor3 = C.panel, BorderSizePixel = 0, ZIndex = 61 }, dim)
+		corner(panel, UDim.new(0, 18))
+		stroke(panel, C.stroke, 1, 0.4)
+		tw(panel, { Position = UDim2.new(0.5, 0, 0.5, 0) }, 0.25)
+		local function z(o) o.ZIndex = 62 return o end
+		z(label(panel, "Special Key", 24, 34, 24, C.text, Enum.Font.GothamBold))
+		z(label(panel, "Enter a key to unlock the Special version", 24, 64, 16, C.sub, Enum.Font.Gotham))
+		local x = z(new("TextButton", { Position = UDim2.fromOffset(W - 56, 16), Size = UDim2.fromOffset(38, 38),
+			BackgroundColor3 = C.iconBg, Text = "X", TextColor3 = C.text, TextSize = 18, Font = Enum.Font.GothamBold, AutoButtonColor = false }, panel))
+		corner(x, UDim.new(1, 0))
+		local box = z(new("TextBox", { Position = UDim2.fromOffset(24, 98), Size = UDim2.fromOffset(W - 48, 46),
+			BackgroundColor3 = C.card, Text = "", PlaceholderText = "Key", PlaceholderColor3 = Color3.fromRGB(120, 120, 120),
+			TextColor3 = C.text, TextSize = 18, Font = Enum.Font.GothamMedium, ClearTextOnFocus = false,
+			TextXAlignment = Enum.TextXAlignment.Left }, panel))
+		corner(box, UDim.new(0, 12))
+		stroke(box, C.stroke, 1, 0.5)
+		new("UIPadding", { PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) }, box)
+		local msg = z(label(panel, "", 24, 168, 15, Color3.fromRGB(255, 110, 110), Enum.Font.GothamMedium))
+		local go = z(new("TextButton", { Position = UDim2.fromOffset(W - 24 - 150, 188), Size = UDim2.fromOffset(150, 44),
+			BackgroundColor3 = Color3.fromRGB(70, 70, 70), Text = "Unlock", TextColor3 = C.text, TextSize = 18,
+			Font = Enum.Font.GothamBold, AutoButtonColor = false }, panel))
+		corner(go, UDim.new(0, 14))
+		local closed, busy = false, false
+		local function close()
+			if closed then return end
+			closed = true
+			tw(dim, { BackgroundTransparency = 1 }, 0.2)
+			tw(panel, { Position = UDim2.new(0.5, 0, 0.5, 20) }, 0.2)
+			task.delay(0.2, function() dim:Destroy() end)
+		end
+		local function try()
+			if closed or busy then return end
+			local ok, res = SPTS.redeemSpecialKey(box.Text)
+			if not ok then msg.Text = res return end
+			busy = true
+			SPTS.log("info", ("Special key used - Special + Hidden until %s."):format(os.date("%Y-%m-%d %H:%M", res)))
+			msg.TextColor3 = Color3.fromRGB(110, 255, 150)
+			if SPTS.RELOAD_URL ~= "" then
+				msg.Text = "Key accepted - starting again as Special..."
+				task.delay(1.2, function()
+					local okL = pcall(function() loadstring(game:HttpGet(SPTS.RELOAD_URL .. "?t=" .. os.time()))() end)
+					if not okL and not closed then msg.Text = "Key saved. Execute the script again." end
+				end)
+			else
+				msg.Text = "Key accepted. Execute the script again to get Special."
+			end
+		end
+		x.MouseButton1Click:Connect(close)
+		go.MouseButton1Click:Connect(try)
+		box.FocusLost:Connect(function(enter) if enter then try() end end)
+	end
+	-- a Special that comes only from a key runs out: the hub says so and closes (executing it again = Normal)
+	if SPTS.SPECIAL_BY_KEY then
+		task.spawn(function()
+			while alive do
+				local e = SPTS.specialExpires()
+				if not e then
+					SPTS.log("info", "Your Special key ran out - closing the hub (execute it again for the Normal version).")
+					pcall(function() game:GetService("StarterGui"):SetCore("SendNotification", { Title = "WORST Hub", Text = "Your Special key ran out.", Duration = 8 }) end)
+					task.wait(1)
+					cleanup()
+					break
+				end
 				task.wait(1)
 			end
 		end)
@@ -1926,7 +2061,8 @@ local HOP = (function()
 	task.spawn(function()
 		task.wait(2)
 		local flag = env and env.SPTS_SPECIAL
-		local why = (flag == true) and "the loader said Special"
+		local why = (SPTS.SPECIAL_BY_KEY and SPTS.specialExpires()) and ("a Special key, until " .. os.date("%Y-%m-%d %H:%M", SPTS.specialExpires()))
+			or (flag == true) and "the loader said Special"
 			or (flag == false) and "the loader said Normal (this account name is not in its list)"
 			or "no loader flag - the hub was run directly (or an old autoexecute ran it)"
 		SPTS.log("info", ("Version: %s  |  account: %s  |  %s"):format(SPTS.SPECIAL and "Special" or "Normal", player.Name, why))
@@ -4474,7 +4610,7 @@ do
 			task.wait(0.4)
 		end
 		-- TAKE OFF (3 tries)
-		local flying = PM.says() == true
+		local flying = PM.flying(hum) == true   -- (not just the game's message: it goes stale after 2.5 s while you are still flying)
 		if not flying then
 			for _ = 1, 3 do
 				if token.cancel then return false end
@@ -4505,7 +4641,7 @@ do
 		if not finished then return false end
 		-- LAND (the training happens on the ground), unless Hunt runs / under the map / the chain or Meditate stays in the air
 		local _, h2 = getChar()
-		local noLand = route.noLand or (SPTS.huntActive and not route.land)
+		local noLand = route.noLand or ((SPTS.huntActive or SPTS.huntOn) and not route.land)
 		if h2 and not noLand and not (SPTS.stayFlyNow and SPTS.stayFlyNow()) then PM.land(h2) end
 		return true
 	end
@@ -5713,7 +5849,7 @@ do
 			-- The fly loop below waits while this runs (flyBusy). Returns true when you are flying.
 			local flyBusy = false
 			local function ensureFly(tries)
-				if flyBusy or not alwaysWanted(true) then return true end
+				if flyBusy or not (alwaysWanted(true) or (SPTS.huntOn and SPTS.flyUnlocked() and not SPTS.inVolcano())) then return true end
 				local jf, pp = sptsStat("JF"), sptsStat("PP")
 				if (jf or 0) < 10e3 or (pp or 0) < 10e3 then return false end
 				local function flyingOk(hum)
@@ -5727,7 +5863,7 @@ do
 					for i = 1, tries do
 						local char = player.Character
 						local hum = char and char:FindFirstChildOfClass("Humanoid")
-						if not (alive and hum and hum.Health > 0 and alwaysWanted(true)) then return false end
+						if not (alive and hum and hum.Health > 0 and (alwaysWanted(true) or SPTS.huntOn)) then return false end
 						if flyingOk(hum) then return true end
 						FX.Status.set("equip", ("Taking off before moving (try %d/%d)"):format(i, tries))
 						if takeOff(hum, true) then return true end
@@ -5751,6 +5887,11 @@ do
 				return (sptsStat("JF") or 0) >= 10e3 and (sptsStat("PP") or 0) >= 10e3
 			end
 			SPTS.pm.says = function() return gameSaysFlying() end
+			SPTS.pm.flying = function(hum)   -- the game's word when it is fresh, else look at the character (same test as ensureFly)
+				local says = gameSaysFlying()
+				if says ~= nil then return says end
+				return hum ~= nil and hum.FloorMaterial == Enum.Material.Air and hum.RootPart ~= nil and hum.RootPart.AssemblyLinearVelocity.Y > -25
+			end
 			SPTS.pm.markFlew = function(v) hubFlew = v end
 			SPTS.pm.takeOff = function(hum) hookFlyStatus() return takeOff(hum, true) end
 			SPTS.pm.land = function(hum)
@@ -5795,6 +5936,7 @@ do
 			-- and only lands after the move to the death spot.
 			function SPTS.landNow(keepTool)
 				if flyBusy or not hubFlew then return end
+				if SPTS.huntOn then return end   -- (Auto Kill ON: you stay in the air)
 				if SPTS.stayFlyNow() then return end   -- (chain / Meditate training: stay in the air)
 				local ch = player.Character
 				local hm = ch and ch:FindFirstChildOfClass("Humanoid")
@@ -5826,7 +5968,8 @@ do
 						elseif unlocked then
 							SPTS.flyLockLogged = nil
 						end
-						local want = (psyCase or alwaysCase) and unlocked and (jf or 0) >= 10e3
+						local huntCase = SPTS.huntOn == true and not SPTS.inVolcano()   -- (Auto Kill ON = always flying)
+						local want = (psyCase or alwaysCase or huntCase) and unlocked and (jf or 0) >= 10e3
 							and (pp or 0) >= 10e3 and os.clock() >= flyBlockedUntil
 						if want then hubFlew = true end
 						-- Always Fly switched off, or Auto Train turned off: land (only a flight the hub started)
@@ -5847,7 +5990,7 @@ do
 						if not want then
 							SPTS.flyingNow, notSince = false, nil
 							SPTS.flyWhy = (not unlocked) and ("flying unlocks after Main Quest #" .. SPTS.FLY_QUEST)
-								or (not (psyCase or alwaysCase)) and "flying isn't used for this training"
+								or (not (psyCase or alwaysCase or huntCase)) and "flying isn't used for this training"
 								or (os.clock() < flyBlockedUntil and ("can't fly yet - tries again in " .. math.ceil((flyBlockedUntil - os.clock()) / 60) .. " min"))
 								or ((jf or 0) < 10e3 and ("Jump Force " .. (jf and SPTS.fmt(jf) or "unknown") .. " - flying needs 10K"))
 								or ("Psychic Power " .. (pp and SPTS.fmt(pp) or "unknown") .. " - flying needs 10K")
@@ -8140,7 +8283,7 @@ do
 	SPTS.dontDie = false
 	-- ONLY these accounts get Under the Map (the toggle is hidden for everyone else and it never turns on)
 	SPTS.UM_USERS = { ["worst_uron"] = true, ["875387548"] = true, ["w_testsa"] = true }
-	SPTS.UM_OK = SPTS.SPECIAL == true and SPTS.UM_USERS[player.Name:lower()] == true
+	SPTS.UM_OK = SPTS.SPECIAL == true and (SPTS.UM_USERS[player.Name:lower()] == true or SPTS.SPECIAL_BY_KEY == true)   -- (a Special key gives Hidden too)
 	local UM = { ok = {}, fail = {}, zero = {}, MIN = { Rogue = 20e18, Slayer = 100e18 }, PCT = 0.10 }   -- (minimum Total Power: Rogue 20Qi, Slayer 100Qi)   -- PCT = the share of their HP one punch must take (10%)
 	pcall(function()
 		local raw = Store.read("hunt_under.json")
@@ -8534,6 +8677,7 @@ do
 				if e and e._setUI then task.defer(e._setUI, false) end
 			end
 			runId = runId + 1
+			SPTS.huntOn = on == true   -- (the Auto Kill toggle itself: the fly loop keeps you flying the whole time it is ON)
 			if not on then
 				SPTS.huntActive = false
 				if SPTS.coverHome then SPTS.coverHome() end
@@ -14059,6 +14203,28 @@ do
 		welcomeLbl.RichText = false
 		if FX.names then FX.names.add(welcomeLbl, "Welcome back, " .. player.DisplayName, "Welcome back") end
 		frame(page, 322, 179, 1084, 1, C.stroke)
+		-- SPECIAL KEY button (top right): for accounts the loader did not make Special; shows the time left when a key is running
+		if not SPTS.SPECIAL_LOADER then
+			local skBtn = new("TextButton", { Position = UDim2.fromOffset(1406 - 210, 112), Size = UDim2.fromOffset(210, 38),
+				BackgroundColor3 = C.iconBg, Text = "Special Key", TextColor3 = C.text, TextSize = 16, Font = Enum.Font.GothamBold,
+				AutoButtonColor = false }, page)
+			corner(skBtn, UDim.new(0, 12))
+			stroke(skBtn, C.stroke, 1, 0.4)
+			skBtn.MouseButton1Click:Connect(function() SPTS.askSpecialKey() end)
+			task.spawn(function()
+				while alive and skBtn.Parent do
+					local e = SPTS.specialExpires()
+					local t = "Special Key"
+					if e then
+						local sec = e - os.time()
+						local d, h, m, s2 = sec // 86400, sec % 86400 // 3600, sec % 3600 // 60, sec % 60
+						t = ("Special  %s%02d:%02d:%02d"):format(d > 0 and (d .. "d ") or "", h, m, s2)
+					end
+					if skBtn.Text ~= t then skBtn.Text = t end
+					task.wait(1)
+				end
+			end)
+		end
 
 		-- a card with a soft gradient and an accent strip on the left
 		local function panel(x, y, w, h, className)
@@ -14734,6 +14900,16 @@ do
 
 	-- UPDATES box (under the log lines): every update we make, newest first. Add the next update at the TOP of SPTS.UPDATES.
 	SPTS.UPDATES = {
+		{ title = "Update 49  ·  6 Dec 2026", lines = {
+			"Hunt: while Auto Kill is ON you are always flying (also with Always Fly off). The hub takes off when you are on the ground, does not land after Auto Train moves, and flies before every Hunt move. Turning Auto Kill off lands you again (only a flight the hub started). Not in the volcano.",
+			"Fix, Player Mode: it only believed the game's flying message, which is old after 2.5 s even while you fly - so a flying player was seen as 'not flying', and the take-off Space presses landed you / made it jump and teleport. Now it also looks at the character (in the air, not falling) like Always Fly does.",
+			"Not tested in-game.",
+		} },
+		{ title = "Update 48  ·  6 Dec 2026", lines = {
+			"NEW Special Key (Home, top right: \"Special Key\"). A key gives the [Special] version WITH the Hidden toggle for a time: W_Asaiya = 1 day, W_Altex = 1 week. Each key works once per Roblox account; keys add up. The button shows the time left. When the time runs out the hub closes (run it again = Normal).",
+			"After a correct key the hub says \"Execute the script again\" (set SPTS.RELOAD_URL to the loader address to make it start again by itself). Accounts the loader makes Special never see the button.",
+			"W_Altex was a Hunt key (1 week). It is a Special key now, so the Hunt tab has only W_Uron (1 day). Not tested in-game.",
+		} },
 		{ title = "Update 47  ·  5 Dec 2026", lines = {
 			"Random places are closer to the centre now: the \"around\" radius went from 15 to 8 studs (some Psychic places were a bit outside the training area).",
 			"New Gain failsafe (Psychic, Auto Train): every 60 s it compares your REAL gain with the EXPECTED one (multipliers, boosts, area give). Under 50% two times in a row = the hub goes to the CENTRE of that Psychic area and stays there (Player Mode flies there). Logs show \"Gain check\" lines and \"Gain failsafe\". It acts once per 10 minutes at most. Only Psychic for now. Not tested in-game.",
