@@ -131,7 +131,7 @@ SPTS.MOVE_SUB = "Movement/Jump"
 SPTS.SUB_OPTIONS = { "Fist + Move/Jump", "Fist Strength", "Movement/Jump", "Psychic", "Chain", "None" }   -- every option (each Main Train shows its own part)
 SPTS.SUB_FOR = { ["Body Toughness"] = true, Fist = true }   -- Main Train options that have a Sub Train
 SPTS.subTrain = "Fist + Move/Jump"
-SPTS.BUILD = "nocache 26"   -- (shown in the Estimate check lines in Logs: tells which file you are running)
+SPTS.BUILD = "nocache 27"   -- (shown in the Estimate check lines in Logs: tells which file you are running)
 -- which Sub Train options each Main Train has
 SPTS.SUB_BY_MAIN = {
 	["Body Toughness"] = { "Fist + Move/Jump", "Fist Strength", "Movement/Jump", "Psychic", "Chain", "None" },
@@ -1699,6 +1699,22 @@ do
 	function SPTS.huntAccess()
 		return SPTS.SPECIAL or SPTS.huntExpires() ~= nil
 	end
+	-- Every toggle of the Hunt tab calls this: without Special / a running Hunt key it stays OFF (also when a saved ON comes back after executing).
+	function SPTS.huntGate(entry, v)
+		local ok = v == true and SPTS.huntAccess() == true
+		if v == true and not ok then
+			task.defer(function() if entry._setUI then pcall(entry._setUI, false) end end)
+		end
+		return ok
+	end
+	-- Hunt key ran out: every toggle of the Hunt tab goes OFF (Auto Kill, Pull enemies, Hidden, Spam Sphere).
+	function SPTS.huntLockOff()
+		SPTS.spamSphere, SPTS.pullEnemies, SPTS.dontDie = false, false, false
+		SPTS.huntOn, SPTS.huntActive, SPTS.killOn = false, false, false
+		for _, e in ipairs(SPTS.huntToggles or {}) do
+			if e._setUI then pcall(e._setUI, false) end
+		end
+	end
 	-- returns true, or false + the reason
 	function SPTS.redeemHuntKey(key)
 		key = tostring(key or ""):gsub("^%s+", ""):gsub("%s+$", "")
@@ -1749,8 +1765,7 @@ do
 				if had and not e then
 					-- time's up: Auto Kill off, Hunt tab closed
 					SPTS.log("info", "Your Hunt key ran out - the Hunt tab is locked again.")
-					local en = SPTS.huntEntry
-					if en and en._setUI then pcall(en._setUI, false) end
+					SPTS.huntLockOff()
 					if currentTab == "Hunt" then setTab("Home") end
 				end
 				had = e ~= nil
@@ -4820,7 +4835,7 @@ end
 -- on BEFORE the take-off, off after the move (and the landing). Death Grind: every trip (to the rest spot and back) is covered.
 -- SPTS.coverMoves = false switches it off. It sits under the hub window, like the Black Screen. Safety: it never stays more than 90 s.
 do
-	SPTS.coverMoves = true   -- (off for now; true = the black screen around moves)
+	SPTS.coverMoves = false   -- (off for now; true = the black screen around moves)
 	local cover, token = nil, 0
 	function SPTS.coverOn(maxSecs)   -- maxSecs = the safety time (default 90 s; Hunt asks for longer)
 		if not (SPTS.coverMoves and alive) then return end
@@ -9765,7 +9780,7 @@ do
 		type = "toggle", name = "Pull enemies", icon = "🧲", default = false,
 		desc = "RISKY - may get you banned. ON: pulls the NPCs to you and holds them there. OFF: punches them where they stand.",
 		callback = function(v)
-			SPTS.pullEnemies = v == true
+			SPTS.pullEnemies = SPTS.huntGate(pullRow, v)
 		end,
 	}
 	SPTS.pullRow = pullRow
@@ -9773,7 +9788,7 @@ do
 		type = "toggle", name = "Hidden", icon = "🕳", default = false,
 		desc = "Special only (3 accounts). ON: every NPC is hunted from a spot under the map (they spawn but can't hit you). Needs the minimum Total Power (Rogue 20Qi, the others their recommended), then ONE punch at the normal spot must take 10% of their HP, else it trains until your Fist is enough.",
 		callback = function(v)
-			SPTS.dontDie = v == true and SPTS.UM_OK == true
+			SPTS.dontDie = SPTS.huntGate(dontDieRow, v) and SPTS.UM_OK == true
 			UM.apply()
 			if on then SPTS.log("hunt", "Under the Map " .. (SPTS.dontDie and "ON" or "OFF")) end
 		end,
@@ -9831,7 +9846,7 @@ do
 		type = "toggle", name = "Spam Sphere", icon = "💥", default = false,
 		desc = "Sends the Sphere Punch again and again (every cooldown) in front of you, even when there is no NPC. Saved like the other toggles: if it was on, it is on again after you execute.",
 		callback = function(v)
-			SPTS.spamSphere = v == true
+			SPTS.spamSphere = SPTS.huntGate(spamRow, v)
 			if SPTS.spamSphere then startSpam() end
 			SPTS.log("hunt", "Spam Sphere " .. (SPTS.spamSphere and "ON" or "OFF"))
 		end,
@@ -10271,6 +10286,8 @@ do
 			local list = { targetRow, entry, pullRow }
 			if SPTS.UM_OK then list[#list + 1] = dontDieRow end   -- Under the Map: only the 3 allowed accounts see it
 			for _, e in ipairs({ respawnRow, fearRow, spamRow, killInfo, allInfo }) do list[#list + 1] = e end
+			SPTS.huntToggles = {}
+			for _, e in ipairs(list) do if e.type == "toggle" then SPTS.huntToggles[#SPTS.huntToggles + 1] = e end end
 			return list
 		end)() },
 	} }
@@ -14900,6 +14917,9 @@ do
 
 	-- UPDATES box (under the log lines): every update we make, newest first. Add the next update at the TOP of SPTS.UPDATES.
 	SPTS.UPDATES = {
+		{ title = "Update 50  ·  6 Dec 2026", lines = {
+			"When the Hunt key runs out, EVERY toggle of the Hunt tab now switches off (Auto Kill, Pull enemies, Hidden and Spam Sphere), not just Auto Kill. Without Special or a running key, none of them can be switched on, and a saved ON (for example Spam Sphere after you execute again) is switched off at once instead of running. Not tested in-game.",
+		} },
 		{ title = "Update 49  ·  6 Dec 2026", lines = {
 			"Hunt: while Auto Kill is ON you are always flying (also with Always Fly off). The hub takes off when you are on the ground, does not land after Auto Train moves, and flies before every Hunt move. Turning Auto Kill off lands you again (only a flight the hub started). Not in the volcano.",
 			"Fix, Player Mode: it only believed the game's flying message, which is old after 2.5 s even while you fly - so a flying player was seen as 'not flying', and the take-off Space presses landed you / made it jump and teleport. Now it also looks at the character (in the air, not falling) like Always Fly does.",
