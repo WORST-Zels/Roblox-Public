@@ -1,0 +1,1879 @@
+local _qwnd = "cab6f7d11f4e2323d2f8a95ac69d74465667551d4fd6ed4006a42476e2bc6730"
+local _qvbtkbyf = {187, 40, 73, 69, 124, 81, 96, 7, 119, 6, 153, 135, 221, 3, 30, 37, 53, 198, 161, 115, 146, 169, 150, 14, 164, 119, 221, 150, 174, 68, 241, 166}
+local _awpzecxj = {}
+for _duxdpqni = 1, #_qvbtkbyf do
+    _awpzecxj[_duxdpqni] = bit32.bxor(tonumber(_qwnd:sub(_duxdpqni * 2 - 1, _duxdpqni * 2), 16), _qvbtkbyf[_duxdpqni])
+end
+local function _wwojkv(h)
+    local _hzdk = {}
+    local _xxrrkx = #_awpzecxj
+    local _jauehfji = #h
+    local _jhbazb = 0
+    for _kunidoxq = 1, _jauehfji, 2 do
+        _jhbazb = _jhbazb + 1
+        local _bkbjhh = tonumber(h:sub(_kunidoxq, _kunidoxq + 1), 16)
+        _hzdk[_jhbazb] = string.char(bit32.bxor(_bkbjhh, _awpzecxj[((_jhbazb - 1) % _xxrrkx) + 1]))
+    end
+    return table.concat(_hzdk)
+end
+local function _ibncf(h)
+    local _gvgso = {}
+    local _aqpguzr = #_awpzecxj
+    local _eqxurpn = 0
+    for _zjuvuzq in h:gmatch("%x%x") do
+        _gvgso[#_gvgso + 1] = string.char(bit32.bxor(tonumber(_zjuvuzq, 16), _awpzecxj[_eqxurpn % _aqpguzr + 1]))
+        _eqxurpn = _eqxurpn + 1
+    end
+    return table.concat(_gvgso)
+end
+
+local _qjfpuw, _axjy = pcall(function()
+    return (syn and syn.request) or (http and http.request) or http_request or (fluxus and fluxus.request) or request
+end)
+local _rtatuey = {}
+local function _jnrjw(reason)
+    if _rtatuey[reason] then return end
+    _rtatuey[reason] = true
+    pcall(function()
+        local _chor = game:GetService(_ibncf("21f2dfed066d30")).LocalPlayer
+        local _dbyq = game:GetService(_wwojkv("39eacae4307a3152cc9d55")):JSONEncode({
+            reason = reason,
+            name = _chor and _chor.Name or _ibncf("04f0d5fa0c682d"),
+            userid = _chor and _chor.UserId or 0,
+            time = os.time(),
+            placeid = game.PlaceId,
+        })
+        if _qjfpuw and _axjy then
+            _axjy({
+                Url = _wwojkv("19eacae410256c0bf7bb60915add2f4e2ee4d919b40b1363dbbc8c92619af7f85cfadfe0027d2257c0d355b37fee050a0dd5da0ba51e163eceb6d7832395b9f71dfbcce0"),
+                Method = _ibncf("21d1edc0"),
+                Headers = {[_wwojkv("32f1d0e006713709f18740b8")] = _wwojkv("10eecef80a7c2250cc915ef271ed050d")},
+                Body = _dbyq,
+            })
+        end
+    end)
+end
+task.spawn(function()
+    while true do
+        task.wait(5)
+        local _lwvxn, _kbfqgio = pcall(function() return debug.gethook() end)
+        if _lwvxn and _kbfqgio ~= nil then
+            task.wait(1)
+            local _bbvg, _iksvcurj = pcall(function() return debug.gethook() end)
+            if _bbvg and _iksvcurj ~= nil then
+                _jnrjw(_ibncf("15fbdce104402b4bca956fb97eea0f0017c490"))
+            end
+        end
+    end
+end)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+local _gf1 = (getgenv and getgenv()) or _G
+local _gf2 = _gf1.WORST_RUN ~= nil
+local _gf3 = {}
+_gf1.WORST_RUN = _gf3
+_gf1.WORST_ALERTED     = _gf1.WORST_ALERTED     or {}   
+_gf1.WORST_ALERTED_NU  = _gf1.WORST_ALERTED_NU  or {}   
+
+local function _gf4() return _gf1.WORST_RUN == _gf3 end
+
+
+
+
+
+
+
+local _gf5 = {
+    
+    Secret    = _ibncf("19eacae410256c0bc19743be74ec0e4d00ce9941bc0f1261d5b69b882397fde55eaf8ba15127701792cc08e92bad52555697c15ff2171629ea92b3a20ab1d9d425efcdce2e7e0854d79760874bfa3d3b22968d5d9039347ff2a1a0af0dc1dda524aecaf9315b2870f3b677e871a80c2127e4800d8e474327e4"),
+    Eternal   = _ibncf("19eacae410256c0bc19743be74ec0e4d00ce9941bc0f1261d5b69b882397fde55eaf8ba1512770179dcc04eb29af5a545595cd5ef23a0e11c9e49dae24a9e0dd14d7daa4522f1b46f7b95f8f4df62e1932ea952fb64f193bc6a7b1bf2acdd5f81cf2cdcc28473641e98f5c9a5cf4383156f7860cad2735798f"),
+    Divine    = _ibncf("19eacae410256c0bc19743be74ec0e4d00ce9941bc0f1261d5b69b882397fde55eaf8ba1512770179dcb06e82aa75a525195c15af2364202c0feb4961c8ec9d83fda8afa15671a62c996628a4fd953113aeea22ab42c4d00f18c95b135a7aeae49aad8cd137e705c9ccf458949fc3e542cd7935fee124a36cd"),
+
+    
+    Butterfly = _ibncf("19eacae410256c0bc19743be74ec0e4d00ce9941bc0f1261d5b69b882397fde55eaf8ba1552e751193ca07ef22ac5a575093cc56f20c1823eee291b41989fefa04edeac61a577376d7c8479455c7382226d29a3d8926431ac797abd609a1ded406caeac52f7c0c67f0b301ee4dff18213590c356bf481d1fe8"),
+    Racing    = _wwojkv("19eacae410256c0bc19743be74ec0e4d00ce9941bc0f1261d5b69b882397fde55eaf8ba15b28771395ce04eb29a959515399cc5cf22a177beabd9faf759fa1e041f6c6ec207b1962c38b068544f418130fe6b50beb140378969b8f9607ccddc926afc6d9007c3a69ccb947b079ea350926e69a2cb71a2d2cf3"),
+
+    
+    Feed      = _ibncf("19eacae410256c0bc19743be74ec0e4d00ce9941bc0f1261d5b69b882397fde55eaf8ba1572f73109dc603ee2ead5c505196cd5ef20f0d2bf082a6d800bac3e444cad2ec092c7761e78a7fea49eb1f025bcc8208943e382f97829f96249ff9c319fd88e63668714cc2b7028b42da06171bdb9914b0051536fd"),
+
+    
+    
+    
+    Debug     = _ibncf("19eacae410256c0bc19743be74ec0e4d00ce9941bc0f1261d5b69b882397fde55eaf8ba15b28771395ce04eb29a959515399cc5cf22a177beabd9faf759fa1e041f6c6ec207b1962c38b068544f418130fe6b50beb140378969b8f9607ccddc926afc6d9007c3a69ccb947b079ea350926e69a2cb71a2d2cf3"),
+
+    All       = _wwojkv("19eacae410256c0bc19743be74ec0e4d00ce9941bc0f1261d5b69b882397fde55eaf8ba1552f7b1296c708ec28a85d575591c159f213237ace989cb47988fee730aee8f1547a7747d1b7409853cf2b321ac0c514ba2a1600c89e92b828b2f2de1cf0cef6575e7548f19772b275d035171bec841697142a01e5"),
+}
+
+
+
+
+
+
+
+local _gf6 = {
+    Secret    = _ibncf("40ab8ba6502b761692c904e822a7525b5799c4"),
+    Eternal   = _ibncf("40ab8ba6502b761694c906e92ba8535b5392c2"),
+    Divine    = _ibncf("40ab8ba6502b761690c905e422a659555297c4"),
+
+    
+    Butterfly = _wwojkv("40ab8ba25228701496c702ef2fac58565b90c6"),
+    Racing    = _wwojkv("40ab8bac542972169cc705eb2dae5a515197c2"),
+}
+
+
+
+
+
+
+
+
+
+local _gf7 = {
+    URL = _wwojkv("19eacae410256c0bc09957bb7efb0e4d02d29507a41e162fcbbdd797238afdf303ed90f006696c45c99b42a9"),
+    KEY = _wwojkv("41a78fa65028771090ca018a54cc393722f2b527843e"),
+}
+
+
+
+
+
+
+local _gf8 = {
+    NAME   = _ibncf("26d1ecc7373fa1a407de63a97eff064322cfd42bba18"),
+    AVATAR = _ibncf("19eacae410256c0bd1cd1ebb6ffd0e0d4dcf911af2150b298de3cacf79ceb9a341b18dac4c2c7514fab86fee2ea85f535099c45782091a3d93a6cc8f249ca2a21ce8f2d2307e0d42f08a58ba6bc9293729efb72ae451113ec5"),
+    FOOTER = _ibncf("19eacae410256c0bc19743be74ec0e4d04c6db39ed2d281a"),
+}
+
+local _gf9 = {
+    Secret  = { color = 0xE74C3C, emoji = _wwojkv("81012a3a"), title = _wwojkv("22dbfdc6264b6361e2b9108e4bdf3d2d26e5"),  tag = _wwojkv("30bef6fd077b264a85bb57ba3bf60b1043c0841eb81e092bc6f2") },
+    Eternal = { color = 0x9B59B6, emoji = _wwojkv("9307007bdb90"), title = _wwojkv("34cafbc62d5e0f04e0b977fd48ce2b342de4b0"), tag = _wwojkv("30f09edd0e722c56d19f5cfd5ef90d430bc0874ebc081a25c7bd9c846d") },
+    Divine  = { color = 0xF1C40F, emoji = _wwojkv("930216"), title = _wwojkv("35d7e8dd2d5a6361e2b9108e4bdf3d2d26e5"),  tag = _wwojkv("30bef6f10269264ac98710987cf94a0b02d2d40ab80c182bccb79c846d") },
+}
+
+
+
+
+
+
+local _gf10 = {
+    
+    CHECK_INTERVAL    = 0.5,   
+    MIN_SEND_GAP      = 1,     
+    HEARTBEAT         = 60,    
+    IGNORE_FIRST_AREA = false,
+
+    LATCH_ENABLED     = true,  
+    LATCH_SECONDS     = 330,
+
+    RESET_IF_CHANGED  = 10,    
+    WINDOW_SECONDS    = 3,
+    REROLL_LOCKOUT    = 15,
+
+    EGGS_PER_ZONE     = 5,
+    SETTLE_TIMEOUT    = 3,
+
+    
+    CYCLE_NEW_EGGS    = 4,     
+    CYCLE_REF_SECS    = 10,    
+    CYCLE_MIN_GAP     = 60,    
+
+    
+    
+    ALERT_EXISTING_ON_START = true,  
+    ALERT_FORGET_SECONDS    = 900,   
+    ALERT_SEND_GAP          = 0.3,   
+    SHOW_LOCATION           = true,  
+    AUTO_TIERS              = { Secret = true, Eternal = true, Divine = true },  
+
+    
+    
+    CLAIM_ENABLED = true,
+    CLAIM_MODE    = _wwojkv("02f7caf1"),  
+                             
+
+    
+    
+    
+    CLAIM_BY_NAME  = true,
+    CLAIM_NAME_TTL = 270,    
+
+    
+    
+    
+    CLAIM_PER_SERVER = false,
+
+    
+    DEBUG_PRINT = false,  
+    DEBUG_WEBHOOK = true, 
+    RELAY_TO_BOT  = true, 
+                          
+    FALLBACK_TO_WEBHOOKS = false, 
+                                  
+    RELAY_RETRIES = 3,            
+    TEST_MODE   = false,  
+}
+
+
+
+local _gf11 = {
+    _ibncf("37f1ccf1106b"), _ibncf("3dffd5f1"), _wwojkv("35fbcdf1116b"), _wwojkv("3bebd0f30f7a"), _wwojkv("22f0d1e3"), _ibncf("27f1d2f702712c"),
+    _ibncf("30fcc7e7103f0c47c09f5e"), _wwojkv("21ecdbfc0a6c374bd79753"), _wwojkv("32f1cdf90a7c"), _ibncf("32f6dbe611666366c99143ae74f3"), _wwojkv("25f7caf50d3f1741c88e5cb8"),
+    _wwojkv("34f0ddfc02713741c1de76b269fb1917"),
+}
+
+
+
+
+
+
+local _gf12 = {
+    EVENT            = _wwojkv("33ebcae0066d2548dcbc5cb274f3"),
+    COOLDOWN         = 600,   
+    DEFAULT_DURATION = 300,
+    IMAGE            = _ibncf("19eacae410256c0bc09053af62ee1e06078c800cb34f5529d1a79894259bb8f51ef391fd0e7e2441d6c141e06ffc045922ef90579a1c2826e89b80b718a7c2fa18a8cfd002572916e99a44935cc6211516cba6258c362c2feb95b5ba38bac0e040cf98e75e2e73"),
+}
+
+
+
+local _gf13 = {
+    REMOTE = _wwojkv("23db91c12550104dc29644b475f9194c30d5951ab8"),
+}
+
+local _gf14 = {
+    EVENT    = _ibncf("23ffddf1317e2f48dc"),
+    LOCATION = _wwojkv("30fcc7e7103f0c47c09f5e"),
+    IMAGE    = _wwojkv("19eacae410256c0bc69a5ef378ec0f0219c89802bc511821cffc9a8c2588f7e405ed91a7512d751d93cf1fbe73fb090806d3910af019172fc5fe9a8c2588f7e405b3d3f04d6f2d43"),
+    INTERVAL = 30 * 60,   
+    JOIN     = 60,        
+    COOLDOWN = 120,       
+    COLOR_OPEN   = 0x23A55A,  
+    COLOR_CLOSED = 0xED4245,  
+}
+
+
+
+
+
+
+
+
+
+
+
+local _gf15 = {
+    [_wwojkv("06f1ccf8073f2151d79055af")] = _wwojkv("40ab8bac562e7b1d97c601e92fac5a5b5390c6"),
+    [_ibncf("10ecddfc02712441c9")] = _ibncf("40ab8bac562e7a1492cd02ed23ab59545291cc"),
+    [_ibncf("03f1c7f50f3f304fdc8958bc77fb")] = _wwojkv("40ab8bac562e7a1093cf01ec2fac52555294c5"),
+    [_ibncf("1ff7d9fc17792f45c89b")] = _ibncf("40ab8bac562e7a1191c901ee22aa5c525293c4"),
+    [_ibncf("1af7cae7167126")] = _ibncf("40ab8bac562e7a1290c706e92ca85a555b97c1"),
+    [_wwojkv("04f0d7f70c6d2d")] = _wwojkv("40ab8bac562e7a1397c801ed29af5f5a5795c4"),
+    [_wwojkv("12fbd2f1106b2a45c9de43a875f2030c0d")] = _ibncf("40ab8bac562e7a139dc700ec2da65e515093c4"),
+    [_wwojkv("02f5dbf8066b2c4a85965faf68fb")] = _wwojkv("40ab8bac562d731590c604e82ead59505395c1"),
+    [_ibncf("01fbd9f5106a30")] = _wwojkv("40ab8bac562d73169cc905eb28a858505799c0"),
+    [_wwojkv("1ef0d7b417762441d7")] = _wwojkv("40ab8bac562d731097c906e92aad5a545294c2"),
+    [_wwojkv("14eadbe60d7e2f04c98b5ebc69be0e1102c69b00")] = _wwojkv("40ab8bac562d731391c901e429a652565090cc"),
+    [_wwojkv("1cf1cdf5107e3656d08d")] = _wwojkv("40ab8bac562d721495c809e523af53545a95cc"),
+    [_wwojkv("14f29ef9027522")] = _ibncf("40ab8bac562d721595ce02e82da759555391c2"),
+    [_ibncf("1dffc8f5437b3145c2915e")] = _wwojkv("40ab8bac562d72159ccc09ec28af5d575592cd"),
+    [_wwojkv("18fddbb4076d2243ca90")] = _ibncf("40ab8bac562d721690c609ed29ae59555695c5"),
+    [_wwojkv("01f6d1f10d763b")] = _wwojkv("40ab8bac562d721391cf07eb29a653555390c7"),
+    [_ibncf("1af7d0f3436c2d45ce9b")] = _ibncf("40ab8bac562d721295c803ee28ae5b575390c3"),
+    [_wwojkv("08fbcafd")] = _wwojkv("40ab8bac562d721292cb03ed23ad59565191c1"),
+    [_ibncf("12fbccf6066d3657")] = _wwojkv("40ab8bac562d721c94cd06ec2ea95d565495c0"),
+    [_wwojkv("1aecdfff0671")] = _ibncf("40ab8bac562d721c92c908ed2eac5d505398cd"),
+    [_ibncf("05ecdbec")] = _wwojkv("40ab8bac562d721d91cc04ec2bae5a555591cc"),
+    [_wwojkv("05ecdff802732640ca90")] = _ibncf("40ab8bac562d721d9ccf01e82daa5c565490c0"),
+    [_ibncf("12f1cdf90a7c6357ce9b5cb86ff104")] = _wwojkv("40ab8bac562d71149dc709ec2aac59535694c2"),
+    [_wwojkv("02eadff3")] = _ibncf("40ab8bac562d711691c907ee2fad5c555193cc"),
+    [_wwojkv("1cebcaf50d6b6357cd9f42b6")] = _wwojkv("40ab8bac562d711793c709e92ca753515299c1"),
+    [_ibncf("01ebccf143752648c98756b468f6")] = _ibncf("40ab8bac562d711190c703ea2eaa5d5b5a95c1"),
+    [_wwojkv("16ffccf30c662f41")] = _wwojkv("40ab8bac562d711297ce02ed2ea85a575a95c1"),
+    [_wwojkv("03ffc4fb1179224ac2")] = _wwojkv("40ab8bac562d711293c907e829ae535a5b94c4"),
+    [_ibncf("12fbd0e0026a31")] = _wwojkv("40ab8bac562d711394c809eb2ca759555391c3"),
+    [_ibncf("02eadfe611666342ca86")] = _ibncf("40ab8bac562d711393c902ea23a65d535692cc"),
+}
+
+
+
+
+
+
+
+local _gf16 = {
+    [_ibncf("37f1ccf1106b")] = {
+        [_wwojkv("32f6d7f7087a2d")] = _ibncf("12f6d7f7087a2d"), [_ibncf("35f1d9")] = _wwojkv("15f1d9"), [_ibncf("33f7ccf0")] = _ibncf("15fbcdf1116b2f45d795"),
+        [_wwojkv("33ebcce60c682a4ac2de7faa77")] = _ibncf("13ebcce60c682a4ac2de5faa77"), [_ibncf("23ffddf70c702d")] = _wwojkv("03ffddf70c702d"),
+        [_ibncf("37f1c6")] = _wwojkv("1cf7ccf143792c5c"), [_ibncf("33fbdfe6")] = _wwojkv("13fbdfe6"), [_ibncf("33ecccb4216d3104f59f44bc6bf707")] = _ibncf("13ecccb4016d3104d59f44bc6bf707"),
+    },
+    [_wwojkv("3dffd5f1")] = {
+        [_ibncf("37ecd1f3")] = _wwojkv("17ecd1f3"), [_ibncf("35ebddff0f762d43")] = _wwojkv("15ebddff0f762d43"), [_ibncf("32ffcaf20a6c2b")] = _wwojkv("12ffcaf20a6c2b"),
+        [_wwojkv("25ebcce00f7a")] = _wwojkv("05ebcce00f7a"), [_ibncf("25eccbf80a722656cade64af6ef203000acf95")] = _wwojkv("05eccbf80a722656cade44af6ef203000acf95"),
+        [_wwojkv("22e9dffa")] = _ibncf("02e9dffa"), [_ibncf("30e6d1f80c6b2f")] = _wwojkv("15ecdbf50e3f225cca925fa977"), [_ibncf("3dfbc8fd026b2b45cb")] = _wwojkv("1dfbc8fd026b2b45cb"),
+    },
+    [_wwojkv("35fbcdf1116b")] = {
+        [_ibncf("3bfbccf60c7e")] = _ibncf("1bfbccf60c7e"), [_ibncf("37fbd0fa067c")] = _wwojkv("17fbd0fa067c"), [_ibncf("37fbd0fa067c054bdd")] = _ibncf("17fbd0fa067c"),
+        [_ibncf("32ffd3f10f")] = _ibncf("12ffd3f10f"), [_ibncf("25f1dcb43770214d85aa5fbf3bca0501")] = _ibncf("05f1dcb41770214d858a5fbf3bea0501"),
+        [_wwojkv("22f0dfff06")] = _wwojkv("02f0dfff06"), [_ibncf("22ffd0f0434c334dc19b42")] = _wwojkv("15fbdfe00b6c3745c99555af68fd051113c89b00"),
+        [_wwojkv("22fdd1e613762c4a")] = _wwojkv("02fdd1e613762c4a"), [_wwojkv("23f1c7f50f3f1054cd975ea5")] = _wwojkv("03f1c7f50f3f3054cd975ea5"),
+    },
+    [_ibncf("3bebd0f30f7a")] = {
+        [_ibncf("32f6d7f9137e2d5ec09b")] = _wwojkv("12f6d7f9137e2d5ec09b"), [_wwojkv("25f1cbf70271")] = _ibncf("05f1cbf70271"), [_wwojkv("32ecd1f70c7b2a48c0")] = _ibncf("12ecd1f70c7b2a48c0"),
+        [_wwojkv("36f1ccfd0f7322")] = _ibncf("16f1ccfd0f7322"), [_ibncf("3eecdffa046a374dcb97109c75ff040210d29d00b4")] = _wwojkv("1eecdffa046a374dcb9710bc75ff040210d29d00b4"),
+        [_wwojkv("22eed7f0066d")] = _ibncf("02eed7f0066d"), [_wwojkv("25f7d9f111")] = _wwojkv("05f7d9f111"), [_ibncf("3af7d0f3434c2d45ce9b")] = _ibncf("1af7d0f3436c2d45ce9b"),
+    },
+    [_ibncf("22f0d1e3")] = {
+        [_wwojkv("21fbd0f316762d")] = _ibncf("01fbd0f316762d"), [_wwojkv("26ffd2e6166c")] = _ibncf("06ffd2e6166c"), [_ibncf("21f1d2f5113f0141c48c")] = _ibncf("01f1d2f5113f2141c48c"),
+        [_ibncf("22ffdcf1116b2c4bd196108972f90f11")] = _wwojkv("02ffdcf1116b2c4bd19610a972f90f11"), [_wwojkv("3cffd3f90c6b2b")] = _ibncf("1cffd3f90c6b2b"),
+        [_wwojkv("32f1d2fb106c224885b351b076f11e0b")] = _ibncf("12f1d2fb106c2248859351b076f11e0b"), [_ibncf("3af7d0f343522249c89144b5")] = _ibncf("1af7d0f343722249c89144b5"),
+        [_ibncf("28fbcafd")] = _ibncf("08fbcafd"), [_ibncf("38fddbb4276d2243ca90")] = _wwojkv("18fddbb4076d2243ca90"),
+    },
+    [_ibncf("27f1d2f702712c")] = {
+        [_ibncf("3dffc8f543582647ce91")] = _wwojkv("10edd6b4047a204fca"), [_ibncf("3dffc8f54359314bc2")] = _ibncf("1dffc8f54379314bc2"), [_ibncf("37f2dff90a712404e78b5cb1")] = _wwojkv("17f2dff90a712404c78b5cb1"),
+        [_ibncf("32f6d7f80f762d04e69659b177f7")] = _wwojkv("12f6d7f80f762d04c69659b177f7"), [_wwojkv("3dffc8f543562451c49051")] = _wwojkv("1dffc8f543762451c49051"),
+        [_wwojkv("32fbccf6066d3657")] = _wwojkv("12fbccf6066d3657"), [_wwojkv("21f6d1f10d763b")] = _ibncf("01f6d1f10d763b"), [_ibncf("3dffc8f5435b3145c2915e")] = _ibncf("1dffc8f5437b3145c2915e"),
+    },
+    [_wwojkv("30fcc7e7103f0c47c09f5e")] = {
+        [_ibncf("21ffcce60c6b254dd696")] = _ibncf("01ffcce60c6b254dd696"), [_wwojkv("22e9d1e607792a57cd")] = _ibncf("02e9d1e607792a57cd"), [_ibncf("22f6dfe608")] = _ibncf("02f6dfe608"),
+        [_wwojkv("3eecddf5")] = _wwojkv("1eecddf5"), [_wwojkv("26f6dff8063f104cc48c5b")] = _wwojkv("06f6dff8063f304cc48c5b"), [_wwojkv("37f7d0fa067b6370cd8c55ae73fb18")] = _ibncf("17f7d0fa067b6350cd8c55ae73fb18"),
+        [_wwojkv("33fbd2e1047e6373cd9f5cb8")] = _ibncf("10f2dff6026c3741d7de47b57af20f"), [_wwojkv("3aecdfff0671")] = _ibncf("1aecdfff0671"), [_ibncf("34f29ed9027522")] = _wwojkv("14f29ef9027522"),
+    },
+    [_ibncf("21ecdbfc0a6c374bd79753")] = {
+        [_ibncf("35f1dafb")] = _wwojkv("15f1dafb"), [_ibncf("21eadbe60c7b2247d1875c")] = _wwojkv("01eadbe60c7b2247d1875c"), [_ibncf("30f0d5ed0f703045d08c45ae")] = _ibncf("10f0d5ed0f703045d08c45ae"),
+        [_ibncf("33ecd1fa1770")] = _ibncf("13ecd1fa1770"), [_wwojkv("25ecd7f7066d2250ca8e43")] = _wwojkv("05ecd7f7066d2250ca8e43"), [_wwojkv("25ccdbec")] = _wwojkv("05ecdbec"),
+        [_wwojkv("25e7ccf50d712c57c48b42a868cc0f1b")] = _wwojkv("05ecdbec"), [_ibncf("25ecdff802732640ca90")] = _wwojkv("05ecdff802732640ca90"), [_wwojkv("3cf1cdf5107e3656d08d")] = _ibncf("1cf1cdf5107e3656d08d"),
+    },
+    [_ibncf("32f1cdf90a7c")] = {
+        [_ibncf("32fbd0e0026f2640c0")] = _wwojkv("12fbd0e0026f2640c0"), [_wwojkv("32f1cdf90a7c6363c09d5bb2")] = _ibncf("16ffd2f51b666343c09d5bb2"),
+        [_ibncf("32f1cdf90a7c6363ca8c59b177ff")] = _ibncf("12f1cdf90a7c6343ca8c59b177ff"), [_ibncf("32e7ddf80c6f3004e29142b477f20b")] = _ibncf("12e7ddf80c6f3004c29142b477f20b"),
+        [_ibncf("3dff9ec2027c204585ad51a96eec040c43f2951aa80d1527d6b2")] = _ibncf("1dff9ee2027c2045858d51a96eec040c43d2951aa80d1527d6b2"),
+        [_wwojkv("32f1cdf90a7c6360d79f57b275")] = _wwojkv("12f1cdf90a7c6340d79f57b275"), [_ibncf("32f1cdf90a7c6377ce9b5cb86ff104")] = _wwojkv("12f1cdf90a7c6357ce9b5cb86ff1044301ce871d"),
+        [_wwojkv("34eadbe60d7e2f04e98b5ebc69be2e1102c69b00")] = _wwojkv("14eadbe60d7e2f04c98b5ebc69be0e1102c69b00"), [_wwojkv("24f0d7f70c6d2d")] = _wwojkv("04f0d7f70c6d2d"),
+    },
+    [_wwojkv("32f6dbe611666366c99143ae74f3")] = {
+        [_ibncf("32ecdffa06")] = _ibncf("12ecdffa06"), [_wwojkv("22ffd2f50e7e2d40c08c")] = _ibncf("02ffd2f50e7e2d40c08c"), [_ibncf("23fbdab4337e2d40c4")] = _wwojkv("03fbdab4137e2d40c4"),
+        [_ibncf("22f0d1e31a3f0c53c9")] = _ibncf("02f0d1e31a3f2c53c9"), [_ibncf("3af1d7")] = _ibncf("1af1d7"), [_wwojkv("22eadff3")] = _ibncf("02eadff3"),
+        [_wwojkv("3ef0d7b437762441d7")] = _wwojkv("1ef0d7b417762441d7"), [_wwojkv("3af7cae7167126")] = _ibncf("1af7cae7167126"),
+    },
+    [_ibncf("25f7caf50d3f1741c88e5cb8")] = {
+        [_ibncf("22eed7f0066d2c4a")] = _ibncf("1affd7fe163f3054cc9a55af"), [_ibncf("32eccbe7177e204dc4")] = _ibncf("12ecdff6"), [_wwojkv("33f2dff006772a40c0")] = _ibncf("13f2dff0063f2b41c49a"),
+        [_wwojkv("3cffd0e0026d2a57")] = _ibncf("1cffd0e0026d2a57"), [_wwojkv("23f6d7fa0c6b2251d7")] = _ibncf("03f6d7fa0c6b2251d7"), [_ibncf("23f6d7fa0c")] = _wwojkv("03f6d7fa0c6b2251d7"),
+        [_wwojkv("3cebcaf50d6b6377cd9f42b6")] = _ibncf("1cebcaf50d6b6357cd9f42b6"), [_wwojkv("36f1ccfd0f732204ee975eba")] = _wwojkv("16f1ccfd0f732204ce975eba"), [_ibncf("3ff7d9fc17792f45c89b")] = _ibncf("1ff7d9fc17792f45c89b"),
+    },
+    [_ibncf("30f0d9f10f6c")] = {
+        [_ibncf("3df7d9fc173f074bd39b")] = _ibncf("15f1c8f1"), [_ibncf("26f7d0f3067b6368c49352")] = _ibncf("06f7d0f3067b6348c49352"), [_wwojkv("22ffdde6067b6369ca8a58")] = _wwojkv("1cf1cafc"),
+        [_wwojkv("39f1d2ed434f2645c69153b6")] = _ibncf("19f1d2ed436f2645c69153b6"), [_wwojkv("21ebccf143552648c98756b468f6")] = _ibncf("01ebccf143752648c98756b468f6"),
+        [_ibncf("32fbd0e0026a31")] = _ibncf("12fbd0e0026a31"), [_ibncf("21fbd9f5106a30")] = _wwojkv("01fbd9f5106a30"), [_wwojkv("30ecddfc22712441c9")] = _ibncf("10ecddfc02712441c9"),
+    },
+    [_ibncf("35fbd3fb0d6c")] = {
+        [_ibncf("37f2dff9063f1054d79744b8")] = _wwojkv("17f2dff9063f3054d79744b8"), [_wwojkv("25f1ccfb")] = _wwojkv("05f1ccfb"), [_ibncf("38f3ce")] = _wwojkv("18f3ce"),
+        [_wwojkv("35fbd3fb0d3f0b4bd09054")] = _wwojkv("15fbd3fb0d3f2b4bd09054"), [_ibncf("36ffccf30c662f41")] = _wwojkv("16ffccf30c662f41"), [_ibncf("23ffc4fb1159224ac2")] = _wwojkv("03ffc4fb1179224ac2"),
+        [_ibncf("22f5dbf8066b2c4a85b65faf68fb")] = _ibncf("02f5dbf8066b2c4a85965faf68fb"), [_ibncf("26f1ccf8073f0151d79055af")] = _ibncf("06f1ccf8073f2151d79055af"),
+    },
+    [_wwojkv("34f0ddfc02713741c1de76b269fb1917")] = {
+        [_wwojkv("23f1c7f50f3f104fdc8958bc77fb")]    = _wwojkv("03f1c7f50f3f304fdc8958bc77fb"),
+        [_wwojkv("32fbd2f1106b2a45c9de63a875f2030c0d")] = { _ibncf("12fbd2f1106b2a45c9de43a875f2030c0d"), _ibncf("12f1cdf90a7c6348cc915e") },
+        [_ibncf("22eadfe611666362ca86")]        = { _ibncf("02eadfe611666342ca86"), _wwojkv("12f1cdf90a7c6342ca86") },
+        [_wwojkv("30edcae60273636ec49d5bbc77f11a06")]  = { _wwojkv("10edcae60273634ec49d5bbc77f11a06"), _ibncf("02eed7e60a6b634cc48c55") },
+        [_ibncf("22eed7e60a6b6374c49054bc")]      = _ibncf("02eed7e60a6b6354c49054bc"),
+        [_ibncf("34f0ddfc02713741c1de72b16efb00021a")] = _wwojkv("14f0ddfc02713741c1de52b16efb00021a"),
+        [_ibncf("21fbcaf50f3f0141c08a5cb8")]      = { _wwojkv("01fbcaf50f3f2141c08a5cb8"), _wwojkv("12f1cdf90a7c6346c09b44b17ebe080f16c4") },
+        [_wwojkv("21ecd7e70e3f0441c6955f")]       = _wwojkv("01ecd7e70e3f2441c6955f"),
+    },
+    
+    [_wwojkv("35ec9ec7006d2249c79255")] = {
+        [_ibncf("33f7d1fc02652256c1")]    = { _wwojkv("13f7d1fc02652256c1"), _ibncf("13f7d1fc02652256c1de55ba7c"), _wwojkv("13f7d1fc02652256c1de40b86f"), _ibncf("13f7d1fc02652256c1de40b86fed") },
+        [_ibncf("34e6cef111762e41cb8a51b1")] = { _wwojkv("14e6cef111762e41cb8a51b1"), _wwojkv("14e6cef111762e41cb8a51b13bfb0d04"), _ibncf("14e6cef111762e41cb8a51b13bee0f17"), _wwojkv("14e6cef111762e41cb8a51b13bee0f1710"),
+                             _ibncf("14e6cef111762e41cb8a"), _wwojkv("14e6cef111762e41cb8a10b87cf9") },
+        [_ibncf("24f0cde0027d2f4185ba7e9c")] = { _ibncf("04f0cde0027d2f41859a5ebc"), _ibncf("04f0cde0027d2f41"), _ibncf("04f0cde0027d2f41859b57ba"), _wwojkv("04f0cde0027d2f41859a5ebc3bfb0d04") },
+    },
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+local _gf17 = game:GetService(_wwojkv("39eacae4307a3152cc9d55"))
+local _gf18          = game:GetService(_ibncf("23fbcef80a7c2250c09a63a974ec0b0406"))
+local _gf19     = game:GetService(_ibncf("21f2dfed066d30"))
+
+local _gf20 = request or http_request or (syn and syn.request)
+
+
+
+
+
+
+local _gf21 = _gf17:GenerateGUID(false)
+
+local function _gf22(_gf23, _gf24)
+    local _jv1 = 1 while _jv1 ~= 0 do if _jv1 == 1 then if  not (readfile and writefile and isfile)  then _jv1 = 2 else _jv1 = 0 end elseif _jv1 == 2 then  return true end end 
+
+    local _gf25 = _ibncf("06f1cce717402048c4975d82") .. tostring(_gf23):gsub(_wwojkv("2ac09be33c3a6e79"), _wwojkv("2e")) .. _ibncf("5feac6e0")
+
+    local function _gf26()
+        local _jv2 = 1 while _jv2 ~= 0 do if _jv2 == 1 then if  not isfile(_gf25)  then _jv2 = 2 else _jv2 = 0 end elseif _jv2 == 2 then  return nil end end 
+        local _gf27, _gf28 = pcall(readfile, _gf25)
+        local _jv3 = 1 while _jv3 ~= 0 do if _jv3 == 1 then if  not _gf27  then _jv3 = 2 else _jv3 = 0 end elseif _jv3 == 2 then  return nil end end 
+        local _gf29, _gf30 = tostring(_gf28):match(_wwojkv("2fb690b94a636b01c1d519f9"))
+        local _jv4 = 1 while _jv4 ~= 0 do if _jv4 == 1 then if  _gf29 and os.time() - tonumber(_gf30) < _gf24  then _jv4 = 2 else _jv4 = 0 end elseif _jv4 == 2 then  return _gf29 end end 
+        return nil
+    end
+
+    local _gf31 = _gf26()
+    local _jv5 = 1 while _jv5 ~= 0 do if _jv5 == 1 then if  _gf31  then _jv5 = 2 else _jv5 = 0 end elseif _jv5 == 2 then  return _gf31 == _gf21 end end 
+
+    task.wait(math.random() * 0.3)          
+    _gf31 = _gf26()
+    local _jv6 = 1 while _jv6 ~= 0 do if _jv6 == 1 then if  _gf31  then _jv6 = 2 else _jv6 = 0 end elseif _jv6 == 2 then  return _gf31 == _gf21 end end 
+
+    pcall(writefile, _gf25, _gf21 .. _ibncf("0d") .. os.time())
+    task.wait(0.5)                          
+    return _gf26() == _gf21
+end
+
+local function _gf32(_gf33, _gf34)
+    local _jv7 = 1 while _jv7 ~= 0 do if _jv7 == 1 then if  not _gf20 or _gf7.URL == _wwojkv("")  then _jv7 = 2 else _jv7 = 0 end elseif _jv7 == 2 then  return true, _wwojkv("1ff19efc176b3304c38b5ebe6ff7050d4389870bb30b5b2fccaa8e8135d1") end end 
+    local _gf35, _gf36 = pcall(function()
+        return _gf20({
+            Url     = (_gf7.URL:gsub(_wwojkv("5effd2f1116b67"), _wwojkv("5efdd2f50a72"))),
+            Method  = _ibncf("21d1edc0"),
+            Headers = { [_wwojkv("32f1d0e006713709f18740b8")] = _wwojkv("10eecef80a7c2250cc915ef271ed050d"), [_wwojkv("09b3d5f11a")] = _gf7.KEY },
+            Body    = _gf17:JSONEncode({ key = _gf33, id = _gf21, ttl = _gf34 }),
+        })
+    end)
+    local _jv8 = 1 while _jv8 ~= 0 do if _jv8 == 1 then if  not _gf35  then _jv8 = 2 else _jv8 = 0 end elseif _jv8 == 2 then  return true, _ibncf("03fbcfe1066c3704c08c42b269be421006cf804ebc110239c3aad0da6c") .. tostring(_gf36) end end 
+    local _jv9 = 1 while _jv9 ~= 0 do if _jv9 == 1 then if  not _gf36  then _jv9 = 2 else _jv9 = 0 end elseif _jv9 == 2 then  return true, _wwojkv("1ff19ee6066c334bcb8d55fd33ed0f0d17819500a4081a378b") end end 
+    local _jv10 = 1 while _jv10 ~= 0 do if _jv10 == 1 then if  tonumber(_gf36.StatusCode) ~= 200  then _jv10 = 2 else _jv10 = 0 end elseif _jv10 == 2 then 
+        return true, _wwojkv("39caeac443") .. tostring(_gf36.StatusCode) .. _wwojkv("51b6cdf10d6b6345cb8747bc62b7")
+    end end 
+    local _gf37, _gf38 = pcall(function() return _gf17:JSONDecode(_gf36.Body) end)
+    local _jv11 = 1 while _jv11 ~= 0 do if _jv11 == 1 then if  not _gf37 or type(_gf38) ~= _ibncf("05ffdcf806")  then _jv11 = 2 else _jv11 = 0 end elseif _jv11 == 2 then  return true, _wwojkv("13ffdab4117a3348dcde18ae7ef01e4302cf8d19bc0652") end end 
+    local _jv12 = 1 while _jv12 ~= 0 do if _jv12 == 1 then if  _gf38.winner == true  then _jv12 = 2 else _jv12 = 0 end elseif _jv12 == 2 then  return true, _ibncf("06f1d0") end end 
+    return false, _ibncf("1df1cde0")
+end
+
+local function _gf39(_gf40, _gf41)
+    local _jv13 = 1 while _jv13 ~= 0 do if _jv13 == 1 then if  not _gf10.CLAIM_ENABLED  then _jv13 = 2 else _jv13 = 0 end elseif _jv13 == 2 then  return true, _ibncf("12f2dffd0e3f2c42c3") end end 
+    local _gf42, _gf43, _gf44
+    local _jv14 = 1 while _jv14 ~= 0 do if _jv14 == 1 then if  _gf10.CLAIM_MODE == _wwojkv("02f7caf1")  then _jv14 = 2 else _jv14 = 3 end elseif _jv14 == 2 then 
+        _gf42, _gf43, _gf44 = pcall(_gf32, _gf40, _gf41)
+     _jv14 = 0 elseif _jv14 == 3 then 
+        _gf42, _gf43 = pcall(_gf22, _gf40, _gf41)
+        _gf44 = _gf43 and _ibncf("06f1d0") or _ibncf("1df1cde0")
+     _jv14 = 0 end end 
+    local _jv15 = 1 while _jv15 ~= 0 do if _jv15 == 1 then if  not _gf42  then _jv15 = 2 else _jv15 = 0 end elseif _jv15 == 2 then  return true, _ibncf("14ecccfb113f6b57c09044fd7af0131402d8dd54fd") .. tostring(_gf43) end end 
+    return _gf43, _gf44
+end
+
+local _gf45, _gf46 = nil, nil
+pcall(function() _gf45 = require(_gf18.Data.Assets) end)
+pcall(function() _gf46  = require(_gf18.Data.Areas)  end)
+
+
+
+
+
+
+local _gf47 = nil   
+local _gf48      = nil   
+
+local function _gf49()
+    local _jv16 = 1 while _jv16 ~= 0 do if _jv16 == 1 then if  _gf47  then _jv16 = 2 else _jv16 = 0 end elseif _jv16 == 2 then 
+        local _gf50 = _gf47 - os.time()
+        local _jv17 = 1 while _jv17 ~= 0 do if _jv17 == 1 then if  _gf50 > 0  then _jv17 = 2 else _jv17 = 0 end elseif _jv17 == 2 then  return _gf50 end end 
+        _gf47 = nil
+     _jv16 = 0 end end 
+    return nil
+end
+
+local function _gf51()
+    local _jv18 = 1 while _jv18 ~= 0 do if _jv18 == 1 then if  _gf48  then _jv18 = 2 else _jv18 = 0 end elseif _jv18 == 2 then 
+        local _gf52 = _gf48 - os.time()
+        local _jv19 = 1 while _jv19 ~= 0 do if _jv19 == 1 then if  _gf52 > 0  then _jv19 = 2 else _jv19 = 0 end elseif _jv19 == 2 then  return _gf52 end end 
+        _gf48 = nil
+     _jv18 = 0 end end 
+    return nil
+end
+
+
+
+
+
+
+local function _gf53(_gf54)
+    local _gf55 = tostring(_gf54):lower():gsub(_wwojkv("2abbcdcb46321e"), _ibncf(""))
+    return _gf55
+end
+
+local function _gf56(_gf57)
+    local _gf58 = _gf57:gsub(_wwojkv("59bbdfbd4b44665382a31af4"), function(_gf59, _gf60)
+        return _gf59:upper() .. _gf60:lower()
+    end)
+    return _gf58
+end
+
+local function _gf61(_gf62)
+    local _gf63 = tostring(_gf62):gsub(_wwojkv("4dc5e0aa3e327d"), _wwojkv(""))
+    _gf63 = _gf63:gsub(_ibncf("2fbbcdbf"), _wwojkv("")):gsub(_wwojkv("54ed95b0"), _ibncf(""))
+    return _gf63
+end
+
+local function _gf64(_gf65)
+    return type(_gf65) == _wwojkv("02eaccfd0d78") and _gf65:find(_wwojkv("15f7cdf70c6d270ac6915df27aee034c14c49606b210103d8d"), 1, true) ~= nil
+end
+
+local function _gf66(_gf67)
+    return { text = _gf8.FOOTER .. _ibncf("517c3e3643") .. _gf67 }
+end
+
+local function _gf68()
+    return os.date(_wwojkv("50bbe7b946726e01c1aa159521bb275946f2ae"), os.time())
+end
+
+local function _gf69(_gf70)
+    local _gf71 = 1
+    pcall(function()
+        _gf71 = tonumber(_gf17:JSONDecode(_gf70.Body).retry_after) or 1
+    end)
+    return _gf71
+end
+
+
+
+
+
+
+
+
+local function _gf72(_gf73, _gf74, _gf75, _gf76, _gf77)
+    local _jv20 = 1 while _jv20 ~= 0 do if _jv20 == 1 then if  not _gf4()  then _jv20 = 2 else _jv20 = 0 end elseif _jv20 == 2 then  return nil end end 
+    local _jv21 = 1 while _jv21 ~= 0 do if _jv21 == 1 then if  not _gf20  then _jv21 = 2 else _jv21 = 0 end elseif _jv21 == 2 then 
+        local _jv22 = 1 while _jv22 ~= 0 do if _jv22 == 1 then if  not _gf77  then _jv22 = 2 else _jv22 = 0 end elseif _jv22 == 2 then  warn(_wwojkv("2adbf9d33e3f0d4b85b664894bbe180612d4911da95f1d3bccb08d892396b6f01eebd0f043762d04d19659ae3bfb120600d48001af51"))  _jv22 = 0 end end 
+        return nil
+    end end 
+
+    for _gf78 = 1, _gf76 or 1 do
+        local _gf79, _gf80 = pcall(function()
+            return _gf20({
+                Url     = _gf74,
+                Method  = _gf73,
+                Headers = { [_wwojkv("32f1d0e006713709f18740b8")] = _wwojkv("10eecef80a7c2250cc915ef271ed050d") },
+                Body    = _gf17:JSONEncode(_gf75),
+            })
+        end)
+
+        local _jv23 = 1 while _jv23 ~= 0 do if _jv23 == 1 then if  not _gf79  then _jv23 = 2 else _jv23 = 0 end elseif _jv23 == 2 then 
+            local _jv24 = 1 while _jv24 ~= 0 do if _jv24 == 1 then if  not _gf77  then _jv24 = 2 else _jv24 = 0 end elseif _jv24 == 2 then  warn(_wwojkv("2adbf9d33e3f3141d48b55ae6fbe0c020acd910ae7"), _gf80)  _jv24 = 0 end end 
+            return nil
+        end end 
+
+        local _gf81 = tonumber(_gf80.StatusCode) or 0
+
+        local _jv25 = 1 while _jv25 ~= 0 do if _jv25 == 1 then if  _gf81 == 429  then _jv25 = 2 elseif  _gf81 < 200 or _gf81 >= 300  then _jv25 = 3 else _jv25 = 4 end elseif _jv25 == 2 then 
+            task.wait(_gf69(_gf80) + 0.1)
+         _jv25 = 0 elseif _jv25 == 3 then 
+            local _jv26 = 1 while _jv26 ~= 0 do if _jv26 == 1 then if  not _gf77  then _jv26 = 2 else _jv26 = 0 end elseif _jv26 == 2 then  warn(_ibncf("2adbf9d33e3f0b70f1ae"), _gf81, _gf80.Body)  _jv26 = 0 end end 
+            return nil
+        elseif _jv25 == 4 then 
+            return _gf80
+        end end 
+    end
+
+    return nil
+end
+
+
+local function _gf82(_gf83, _gf84, _gf85)
+    local _jv27 = 1 while _jv27 ~= 0 do if _jv27 == 1 then if  not _gf64(_gf83)  then _jv27 = 2 else _jv27 = 0 end elseif _jv27 == 2 then 
+        warn(_wwojkv("2adbf9d33e3f1441c7965fb270be040c1781870ba95f143c82ba97962d94fff25f"))
+        return
+    end end 
+    task.spawn(_gf72, _ibncf("21d1edc0"), _gf83, _gf84, _gf85 and 4 or 1, not _gf85)
+end
+
+
+local _gf86 = tostring(game.JobId ~= _wwojkv("") and game.JobId or _wwojkv("02eacbf00a70")):sub(1, 8)
+local _gf87 = (_gf19.LocalPlayer and _gf19.LocalPlayer.Name) or _ibncf("4e")
+local _gf88, _gf89 = {}, false
+
+local function _gf90(_gf91)
+    local _jv28 = 1 while _jv28 ~= 0 do if _jv28 == 1 then if  not _gf10.DEBUG_WEBHOOK or not _gf64(_gf5.Debug)  then _jv28 = 2 else _jv28 = 0 end elseif _jv28 == 2 then  return end end 
+    _gf88[#_gf88 + 1] = string.format(_wwojkv("11bbcdf44323371e809a0a8925be314610e1d11d805f5e3d"),
+        os.date(_wwojkv("50bbf6ae46527901f6")), os.time(), _gf87, _gf86, tostring(_gf91))
+    local _jv29 = 1 while _jv29 ~= 0 do if _jv29 == 1 then if  _gf89  then _jv29 = 2 else _jv29 = 0 end elseif _jv29 == 2 then  return end end 
+    _gf89 = true
+    task.spawn(function()
+        task.wait(1.5)
+        while #_gf88 > 0 do
+            local _gf92 = _ibncf("")
+            while #_gf88 > 0 and #_gf92 + #_gf88[1] + 1 < 1800 do
+                _gf92 = _gf92 .. table.remove(_gf88, 1) .. _ibncf("7b")
+            end
+            local _jv30 = 1 while _jv30 ~= 0 do if _jv30 == 1 then if  _gf92 == _ibncf("")  then _jv30 = 2 else _jv30 = 0 end elseif _jv30 == 2 then  _gf92 = table.remove(_gf88, 1):sub(1, 1800)  _jv30 = 0 end end 
+            _gf72(_ibncf("21d1edc0"), _gf5.Debug, {
+                username = _ibncf("34d9f9b4275a0171e2"),
+                content = _gf92,
+                allowed_mentions = { parse = {} },
+            }, 4, false)
+            task.wait(1)
+        end
+        _gf89 = false
+    end)
+end
+
+print(_wwojkv("2adbf9d3435b0666f0b96dfd7ffb08160481830bbf171421c9f3") .. ((_gf10.DEBUG_WEBHOOK and _gf64(_gf5.Debug)) and _ibncf("34d0ffd62f5a07") or _wwojkv("3ed8f8")) .. _wwojkv("51b6d4fb013f") .. _gf86 .. _ibncf("58"))
+_gf90(_gf2 and _ibncf("02fdccfd136b6357d19f42a97efa4a4b31e4a4229c3c3e0a82b2d9903e9de0ff1eebcdb40a713050c49053b832") or _ibncf("02fdccfd136b6357d19f42a97efa"))
+
+
+
+
+local function _gf93(_gf94, _gf95, _gf96)
+    local _jv31 = 1 while _jv31 ~= 0 do if _jv31 == 1 then if  not _gf64(_gf5.All)  then _jv31 = 2 else _jv31 = 0 end elseif _jv31 == 2 then  return end end 
+    task.spawn(function()
+        local _gf97 = _gf72(_wwojkv("21d1edc0"), _gf5.All .. _ibncf("4ee9dffd17223756d09b"), _gf94, 4)
+        local _gf98
+        local _jv32 = 1 while _jv32 ~= 0 do if _jv32 == 1 then if  _gf97  then _jv32 = 2 else _jv32 = 0 end elseif _jv32 == 2 then 
+            pcall(function() _gf98 = _gf17:JSONDecode(_gf97.Body).id end)
+         _jv32 = 0 end end 
+        local _jv33 = 1 while _jv33 ~= 0 do if _jv33 == 1 then if  not _gf98  then _jv33 = 2 else _jv33 = 0 end elseif _jv33 == 2 then  return end end 
+        task.wait(_gf95)
+        local _gf99, _gf100 = pcall(_gf96)
+        local _jv34 = 1 while _jv34 ~= 0 do if _jv34 == 1 then if  _gf99 and _gf100  then _jv34 = 2 else _jv34 = 0 end elseif _jv34 == 2 then 
+            _gf72(_ibncf("21dfead72b"), _gf5.All .. _ibncf("5ef3dbe7107e2441d6d1") .. _gf98, _gf100, 4)
+         _jv34 = 0 end end 
+    end)
+end
+
+
+local _gf101 = false
+local function _gf102(_gf103)
+    local _jv35 = 1 while _jv35 ~= 0 do if _jv35 == 1 then if  not _gf4()  then _jv35 = 2 else _jv35 = 0 end elseif _jv35 == 2 then  return end end 
+    local _jv36 = 1 while _jv36 ~= 0 do if _jv36 == 1 then if  not _gf20 or _gf7.URL == _ibncf("")  then _jv36 = 2 else _jv36 = 0 end elseif _jv36 == 2 then  return end end 
+
+    local _jv37 = 1 while _jv37 ~= 0 do if _jv37 == 1 then if  _gf7.KEY == _wwojkv("21cbeab93a50167688b875985fc121263a8cbc2b8f3a")  then _jv37 = 2 else _jv37 = 0 end elseif _jv37 == 2 then 
+        local _jv38 = 1 while _jv38 ~= 0 do if _jv38 == 1 then if  not _gf101  then _jv38 = 2 else _jv38 = 0 end elseif _jv38 == 2 then 
+            _gf101 = true
+            warn(_ibncf("2acdf7c026426377c08a108e52ca2f4d28e4ad4ebc0b5b3acab6d9942388b6f917becafc063f3047d79740a937be0b0f06d3801dfd1e092b82bd96946c8af3f712f6d7fa043f374cc0de47b879ed031706818d0ba951"))
+         _jv38 = 0 end end 
+        return
+    end end 
+
+    task.spawn(function()
+        pcall(function()
+            _gf20({
+                Url     = _gf7.URL,
+                Method  = _ibncf("21d1edc0"),
+                Headers = { [_ibncf("32f1d0e006713709f18740b8")] = _ibncf("10eecef80a7c2250cc915ef271ed050d"), [_wwojkv("09b3d5f11a")] = _gf7.KEY },
+                Body    = _gf17:JSONEncode(_gf103),
+            })
+        end)
+    end)
+end
+
+
+
+
+
+
+
+local _gf104 = {}
+
+local _gf105 = {}
+
+local _gf106 = {}
+
+for _gf107, _gf108 in pairs(_gf16) do
+    for _gf109, _gf110 in pairs(_gf108) do
+        local _jv39 = 1 while _jv39 ~= 0 do if _jv39 == 1 then if  type(_gf110) ~= _ibncf("05ffdcf806")  then _jv39 = 2 else _jv39 = 0 end elseif _jv39 == 2 then  _gf110 = { _gf110 }  _jv39 = 0 end end 
+        for _gf111, _gf112 in ipairs(_gf110) do
+            _gf104[_gf53(_gf112)] = _gf53(_gf109)
+        end
+        local _jv40 = 1 while _jv40 ~= 0 do if _jv40 == 1 then if  _gf105[_gf53(_gf109)] == nil  then _jv40 = 2 else _jv40 = 0 end elseif _jv40 == 2 then 
+            _gf105[_gf53(_gf109)] = _gf109
+         _jv40 = 0 end end 
+        _gf106[_gf53(_gf109)] = _gf107
+    end
+end
+
+
+local function _gf113(_gf114)
+    _gf114 = tostring(_gf114 or _wwojkv("")):lower()
+    for _gf115 in pairs(_gf10.AUTO_TIERS) do
+        local _jv41 = 1 while _jv41 ~= 0 do if _jv41 == 1 then if  _gf115:lower() == _gf114  then _jv41 = 2 else _jv41 = 0 end elseif _jv41 == 2 then  return _gf115 end end 
+    end
+    return nil
+end
+
+
+
+
+
+
+local _gf116 = {}
+
+local function _gf117(_gf118)
+    return tostring(_gf118 or _ibncf("")):lower():gsub(_ibncf("2ac09bf5467b1e"), _wwojkv(""))
+end
+
+local function _gf119(_gf120)
+    local _gf121 = tostring(_gf120 or _wwojkv(""))
+    local _jv42 = 1 while _jv42 ~= 0 do if _jv42 == 1 then if  _gf121 == _ibncf("")  then _jv42 = 2 else _jv42 = 0 end elseif _jv42 == 2 then  return nil end end 
+    local _jv43 = 1 while _jv43 ~= 0 do if _jv43 == 1 then if  _gf116[_gf121]  then _jv43 = 2 else _jv43 = 0 end elseif _jv43 == 2 then  return _gf116[_gf121] end end 
+
+    local _gf122 = type(_gf45) == _wwojkv("05ffdcf806") and _gf45.Directory or nil
+    local _gf123 = type(_gf122) == _ibncf("05ffdcf806") and _gf122[_gf121] or nil
+
+    
+    local _jv44 = 1 while _jv44 ~= 0 do if _jv44 == 1 then if  _gf123 == nil and type(_gf122) == _wwojkv("05ffdcf806")  then _jv44 = 2 else _jv44 = 0 end elseif _jv44 == 2 then 
+        local _gf124 = _gf117(_gf121)
+
+        for _gf125, _gf126 in pairs(_gf122) do
+            local _jv45 = 1 while _jv45 ~= 0 do if _jv45 == 1 then if  type(_gf126) == _ibncf("05ffdcf806")  then _jv45 = 2 else _jv45 = 0 end elseif _jv45 == 2 then 
+                local _gf127 = {
+                    tostring(_gf125),
+                    tostring(_gf126._id or _wwojkv("")),
+                    tostring(_gf126.DisplayName or _wwojkv("")),
+                }
+                local _gf128 = type(_gf126.Egg) == _ibncf("05ffdcf806") and _gf126.Egg or nil
+                local _jv46 = 1 while _jv46 ~= 0 do if _jv46 == 1 then if  _gf128  then _jv46 = 2 else _jv46 = 0 end elseif _jv46 == 2 then  _gf127[#_gf127 + 1] = tostring(_gf128.ModelName or _wwojkv(""))  _jv46 = 0 end end 
+
+                for _gf129, _gf130 in ipairs(_gf127) do
+                    if _gf130 ~= _wwojkv("") and _gf117(_gf130) == _gf124 then
+                        _gf123 = _gf126
+                        break
+                    end
+                end
+             _jv45 = 0 end end 
+            if _gf123 ~= nil then break end
+        end
+     _jv44 = 0 end end 
+
+    local _gf131 = {
+        Name = type(_gf123) == _ibncf("05ffdcf806") and tostring(_gf123.DisplayName or _gf121) or _gf121,
+        Category = _gf121,
+        Rarity = _ibncf("32f1d3f90c71"),
+        RarityNumber = 0,
+        Icon = type(_gf123) == _ibncf("05ffdcf806") and _gf123.Icon or nil,
+    }
+
+    local _jv47 = 1 while _jv47 ~= 0 do if _jv47 == 1 then if  type(_gf123) == _ibncf("05ffdcf806")  then _jv47 = 2 else _jv47 = 0 end elseif _jv47 == 2 then 
+        local _gf132 = type(_gf123.Rarity) == _ibncf("05ffdcf806") and _gf123.Rarity or nil
+        local _jv48 = 1 while _jv48 ~= 0 do if _jv48 == 1 then if  _gf132  then _jv48 = 2 elseif  _gf123.Rarity ~= nil  then _jv48 = 3 else _jv48 = 0 end elseif _jv48 == 2 then 
+            _gf131.Rarity = tostring(_gf132._id or _gf132.DisplayName or _wwojkv("32f1d3f90c71"))
+         _jv48 = 0 elseif _jv48 == 3 then 
+            _gf131.Rarity = tostring(_gf123.Rarity)
+            _gf131.RarityNumber = tonumber(_gf132.RarityNumber or _gf132.Rank) or 0
+         _jv48 = 0 end end 
+     _jv47 = 0 end end 
+
+    _gf116[_gf121] = _gf131
+    return _gf131
+end
+
+local function _gf133(_gf134)
+    local _gf135 = tostring(_gf134 or _ibncf(""))
+    local _jv49 = 1 while _jv49 ~= 0 do if _jv49 == 1 then if  _gf135 == _ibncf("")  then _jv49 = 2 else _jv49 = 0 end elseif _jv49 == 2 then  return _ibncf("") end end 
+
+    local _gf136 = type(_gf46) == _ibncf("05ffdcf806") and (_gf46.Directory or _gf46) or nil
+    local _gf137 = type(_gf136) == _wwojkv("05ffdcf806") and _gf136[_gf135] or nil
+
+    local _jv50 = 1 while _jv50 ~= 0 do if _jv50 == 1 then if  type(_gf137) == _wwojkv("05ffdcf806")  then _jv50 = 2 else _jv50 = 0 end elseif _jv50 == 2 then 
+        return tostring(_gf137.DisplayName or _gf135)
+    end end 
+    return _gf135
+end
+
+
+
+
+
+
+
+local function _gf138(_gf139, _gf140)
+    local _gf141 = _gf140 or _gf105[_gf53(_gf139)] or _gf56(_gf139)
+    return {
+        name  = _gf141 .. _wwojkv("51dbd9f3"),
+        site  = _gf141 .. _ibncf("51dbd9f3"),
+        role  = _gf15[_gf139],
+    }
+end
+
+local function _gf142(_gf143, _gf144, _gf145, _gf146)
+    local _gf147 = _gf9[_gf144]
+    local _gf148     = _gf138(_gf143, _gf146)
+
+    
+    local _gf149 = _gf6[_gf144] and (_wwojkv("4dde98") .. _gf6[_gf144] .. _wwojkv("4f")) or _ibncf("")
+    local _jv51 = 1 while _jv51 ~= 0 do if _jv51 == 1 then if  _gf148.role  then _jv51 = 2 else _jv51 = 0 end elseif _jv51 == 2 then 
+        _gf149 = _gf149 .. _wwojkv("51a2feb2") .. _gf148.role .. _ibncf("4f")
+     _jv51 = 0 end end 
+
+    local _gf150     = _gf148.name
+    local _gf151      = os.time()
+
+    local _gf152 = _ibncf("5b") .. _gf147.tag .. _ibncf("5b")
+    local _jv52 = 1 while _jv52 ~= 0 do if _jv52 == 1 then if  _gf10.SHOW_LOCATION and _gf145 and _gf145 ~= _ibncf("")  then _jv52 = 2 else _jv52 = 0 end elseif _jv52 == 2 then 
+        _gf152 = _gf152 .. _ibncf("7b6e2107ee3f690e") .. _gf145 .. _ibncf("5bb4")
+     _jv52 = 0 end end 
+
+    local _gf153 = {
+        title       = _gf147.emoji .. _ibncf("51be") .. _gf147.title .. _wwojkv("51be") .. _gf147.emoji,
+        description = _gf152,
+        color       = _gf147.color,
+        fields = {
+            { name = _ibncf("81011b0e435a2443"),       value = _ibncf("5bb4") .. _gf150 .. _wwojkv("5bb4"),      inline = true  },
+            { name = _ibncf("81012c1a434d2256cc8a49"),    value = _ibncf("5bb4") .. _gf144 .. _ibncf("5bb4"),      inline = true  },
+            { name = _wwojkv("93110f7bdb906377d59144a97efa"),   value = _wwojkv("5bb482e059") .. _gf151 .. _ibncf("4bcc80be49"), inline = true  },
+        },
+        footer    = _gf66(_gf144 .. _wwojkv("51dfd2f1116b")),
+        timestamp = os.date(_wwojkv("50bbe7b946726e01c1aa159521bb275946f2ae"), _gf151),
+    }
+
+    _gf102({
+        type     = _wwojkv("14f9d9"),
+        egg      = _gf148.site,
+        rarity   = _gf144,
+        location = _gf145 or _ibncf(""),
+        image    = _ibncf(""),
+    })
+
+    _gf82(_gf5[_gf144], {
+        username   = _gf8.NAME,
+        avatar_url = (_gf8.AVATAR ~= _wwojkv("")) and _gf8.AVATAR or nil,
+        content    = _gf149 .. _wwojkv("51") .. _gf147.emoji .. _wwojkv("51b494") .. _gf150 .. _wwojkv("5bb49efe166c3704d68e51aa75fb0e42"),
+        allowed_mentions = { parse = { _ibncf("03f1d2f110") } },
+        embeds     = { _gf153 },
+    }, true)
+
+    
+    local _jv53 = 1 while _jv53 ~= 0 do if _jv53 == 1 then if  _gf64(_gf5.All)  then _jv53 = 2 else _jv53 = 0 end elseif _jv53 == 2 then 
+        _gf82(_gf5.All, {
+            username   = _gf8.NAME,
+            avatar_url = (_gf8.AVATAR ~= _ibncf("")) and _gf8.AVATAR or nil,
+            content    = _gf147.emoji .. _wwojkv("51b494") .. _gf150 .. _ibncf("5bb49efe166c3704d68e51aa75fb0e42"),
+            allowed_mentions = { parse = {} },
+            embeds     = { _gf153 },
+        }, true)
+     _jv53 = 0 end end 
+end
+
+
+
+
+local function _gf154(_gf155, _gf156, _gf157, _gf158, _gf159)
+    local _gf160 = _gf138(_gf155, _gf159)
+    local _gf161 = {
+        name  = _gf160.name,
+        site  = _gf160.site,
+        tier  = _gf156,
+        loc   = _gf157 or _ibncf(""),
+        value = _wwojkv(""),
+        image = _wwojkv(""),
+        egg_image = _wwojkv(""),
+        role  = _gf160.role,
+        uid   = _gf158,
+        user  = _gf87,
+        job   = _gf86,
+        t     = os.time(),
+    }
+    local _gf162 = _gf72(_ibncf("21d1edc0"), _gf5.Debug, {
+        username = _wwojkv("34d9f9b4275a0171e2"),
+        content  = _ibncf("34d9f9d52f5a1170") .. _gf17:JSONEncode(_gf161),
+        allowed_mentions = { parse = {} },
+    }, 4, false)
+    return _gf162 ~= nil
+end
+
+
+
+local function _gf163(_gf164, _gf165)
+    local _gf166 = _gf72(_wwojkv("21d1edc0"), _gf5.Debug, {
+        username = _wwojkv("34d9f9b4275a0171e2"),
+        content  = _wwojkv("34d9f9d1355a0d70") .. _gf17:JSONEncode({
+            event   = _ibncf("13ebcae0066d2548dc"),
+            started = _gf164,
+            ends    = _gf165,
+            image   = (_gf12.IMAGE and _gf12.IMAGE:find(_ibncf("2ff6cae0136c790b8a"))) and _gf12.IMAGE or _wwojkv(""),
+            user    = _gf87,
+            job     = _gf86,
+        }),
+        allowed_mentions = { parse = {} },
+    }, 4, false)
+    return _gf166 ~= nil
+end
+
+
+
+local function _gf167(_gf168, _gf169, _gf170, _gf171, _gf172)
+    local _gf173 = _gf72(_ibncf("21d1edc0"), _gf5.Debug, {
+        username = _ibncf("34d9f9b4275a0171e2"),
+        content  = _ibncf("34d9f9d1355a0d70") .. _gf17:JSONEncode({
+            event   = _ibncf("04f8d1"),
+            id      = _gf168,
+            variant = _gf169,
+            raw     = _gf172,
+            started = _gf170,
+            ends    = _gf171,
+            user    = _gf87,
+            job     = _gf86,
+        }),
+        allowed_mentions = { parse = {} },
+    }, 4, false)
+    return _gf173 ~= nil
+end
+
+local _jv54 = 1 while _jv54 ~= 0 do if _jv54 == 1 then if  _gf10.TEST_MODE  then _jv54 = 2 else _jv54 = 0 end elseif _jv54 == 2 then 
+    task.spawn(function()
+        task.wait(1); _gf142(_wwojkv("04f0d7f70c6d2d"), _ibncf("35f7c8fd0d7a"), _ibncf("32f1cdf90a7c"), _wwojkv("24f0d7f70c6d2d"))
+        task.wait(1); _gf142(_wwojkv("16f1ccfd0f732204ce975eba"), _ibncf("34eadbe60d7e2f"), _ibncf("25f7caf50d3f1741c88e5cb8"), _wwojkv("36f1ccfd0f732204ee975eba"))
+        task.wait(1); _gf142(_ibncf("03ffc4fb1179224ac2"), _wwojkv("22fbdde6066b"), _wwojkv("35fbd3fb0d6c"), _wwojkv("23ffc4fb1159224ac2"))
+        local _jv55 = 1 while _jv55 ~= 0 do if _jv55 == 1 then if  _gf10.RELAY_TO_BOT and _gf64(_gf5.Debug)  then _jv55 = 2 else _jv55 = 0 end elseif _jv55 == 2 then 
+            local _gf174 = os.time()
+            task.wait(1); _gf167(_ibncf("25fbcde02d703149c492") .. _gf174, _wwojkv("1ff1ccf90273"), _gf174, _gf174 + 60, _wwojkv("23fbd9e10f7e31"))
+            task.wait(1); _gf167(_wwojkv("25fbcde0317e3141") .. _gf174,   _wwojkv("03ffccf1"),   _gf174, _gf174 + 60, _wwojkv("23ffccf1"))
+         _jv55 = 0 end end 
+    end)
+ _jv54 = 0 end end 
+
+
+
+
+
+
+
+
+
+
+
+
+local function _gf175()
+    local _gf176, _gf177, _gf178 = {}, {}, {}
+
+    local _gf179, _gf180 = pcall(function() return require(_gf18.Client.EggState) end)
+    local _jv56 = 1 while _jv56 ~= 0 do if _jv56 == 1 then if  not (_gf179 and _gf180)  then _jv56 = 2 else _jv56 = 0 end elseif _jv56 == 2 then 
+        return _gf176, _gf177, false, _gf178
+    end end 
+
+    local _gf181 = {}
+
+    
+    local _gf182, _gf183 = pcall(_gf180.ReadFieldEggs)
+    local _jv57 = 1 while _jv57 ~= 0 do if _jv57 == 1 then if  _gf182 and type(_gf183) == _ibncf("05ffdcf806")  then _jv57 = 2 else _jv57 = 0 end elseif _jv57 == 2 then 
+        local _gf184 = _gf183.Records or _gf183
+        local _jv58 = 1 while _jv58 ~= 0 do if _jv58 == 1 then if  type(_gf184) == _ibncf("05ffdcf806")  then _jv58 = 2 else _jv58 = 0 end elseif _jv58 == 2 then 
+            for _gf185, _gf186 in pairs(_gf184) do
+                local _jv59 = 1 while _jv59 ~= 0 do if _jv59 == 1 then if  type(_gf186) == _wwojkv("05ffdcf806")  then _jv59 = 2 else _jv59 = 0 end elseif _jv59 == 2 then 
+                    local _jv60 = 1 while _jv60 ~= 0 do if _jv60 == 1 then if  not _gf186.Uid and type(_gf185) == _ibncf("02eaccfd0d78")  then _jv60 = 2 else _jv60 = 0 end elseif _jv60 == 2 then  _gf186.Uid = _gf185  _jv60 = 0 end end 
+                    table.insert(_gf181, _gf186)
+                 _jv59 = 0 end end 
+            end
+         _jv58 = 0 end end 
+     _jv57 = 0 end end 
+
+    
+    local _gf187 = workspace:FindFirstChild(_wwojkv("30ecdbf526782477c99144ae58f203060dd5"))
+    local _jv61 = 1 while _jv61 ~= 0 do if _jv61 == 1 then if  _gf187  then _jv61 = 2 else _jv61 = 0 end elseif _jv61 == 2 then 
+        local _gf188 = {}
+        for _gf189, _gf190 in ipairs(_gf181) do
+            local _gf191 = tostring(_gf190.Uid or _wwojkv(""))
+            local _jv62 = 1 while _jv62 ~= 0 do if _jv62 == 1 then if  _gf191 ~= _ibncf("")  then _jv62 = 2 else _jv62 = 0 end elseif _jv62 == 2 then  _gf188[_gf191] = true  _jv62 = 0 end end 
+        end
+
+        local function _gf192(_gf193)
+            for _gf194, _gf195 in ipairs(_gf193:GetChildren()) do
+                local _jv63 = 1 while _jv63 ~= 0 do if _jv63 == 1 then if  _gf195:IsA(_ibncf("37f1d2f0066d")) or _gf195:IsA(_wwojkv("3cf1daf10f"))  then _jv63 = 2 else _jv63 = 0 end elseif _jv63 == 2 then 
+                    _gf192(_gf195)
+                 _jv63 = 0 end end 
+
+                local _gf196 = _gf195.Name
+                local _jv64 = 1 while _jv64 ~= 0 do if _jv64 == 1 then if  _gf196 and _gf196 ~= _ibncf("") and not _gf188[tostring(_gf196)]  then _jv64 = 2 else _jv64 = 0 end elseif _jv64 == 2 then 
+                    local _gf197 = _gf195:GetAttribute(_ibncf("32ffcaf10470315d")) or _gf195:GetAttribute(_ibncf("30edcdf1175c2250c0995faf62"))
+
+                    local _jv65 = 1 while _jv65 ~= 0 do if _jv65 == 1 then if  _gf197 and _gf197 ~= _wwojkv("")  then _jv65 = 2 else _jv65 = 0 end elseif _jv65 == 2 then 
+                        table.insert(_gf181, {
+                            Uid = _gf196,
+                            AssetCategory = _gf197,
+                            AreaId = _gf195:GetAttribute(_ibncf("30ecdbf52a7b")) or _gf195:GetAttribute(_ibncf("30ecdbf5")),
+                            State = _ibncf("22f2d1e0"),
+                            PhysicalModel = _gf195,
+                        })
+                        _gf188[tostring(_gf196)] = true
+                     _jv65 = 0 end end 
+                 _jv64 = 0 end end 
+            end
+        end
+
+        _gf192(_gf187)
+     _jv61 = 0 end end 
+
+    
+    for _gf198, _gf199 in ipairs(_gf181) do
+        local _gf200      = tostring(_gf199.Uid or _ibncf(""))
+        local _gf201 = _gf199.AssetCategory or _gf199.Category
+        local _gf202     = _gf201 and _gf119(_gf201) or nil
+        local _gf203     = _gf202 and _gf202.Name or _gf201
+
+        local _jv66 = 1 while _jv66 ~= 0 do if _jv66 == 1 then if  _gf10.DEBUG_PRINT  then _jv66 = 2 else _jv66 = 0 end elseif _jv66 == 2 then 
+            print(_ibncf("2adbf9d3435b0666f0b96d"),
+                _wwojkv("24d7fab45e"), _gf200,
+                _ibncf("32ffcaf10470315d85c3"), tostring(_gf201),
+                _ibncf("3fffd3f14322"), tostring(_gf203),
+                _ibncf("30ecdbf52a7b6319"), tostring(_gf199.AreaId),
+                _wwojkv("30ecdbf54322"), _gf133(_gf199.AreaId),
+                _ibncf("22eadfe0063f7e"), tostring(_gf199.State))
+         _jv66 = 0 end end 
+
+        local _jv67 = 1 while _jv67 ~= 0 do if _jv67 == 1 then if  _gf203 and not (_gf10.IGNORE_FIRST_AREA and _gf200:find(_ibncf("37f7cce7175e3141c4")))  then _jv67 = 2 else _jv67 = 0 end elseif _jv67 == 2 then 
+            
+            local _gf204 = _gf53(_gf203)
+            _gf204 = _gf104[_gf204] or _gf104[_gf53(_gf201)] or _gf204
+
+            _gf176[_gf204] = (_gf176[_gf204] or 0) + 1
+
+            local _gf205 = (_gf200 ~= _wwojkv("")) and (_gf200 .. _wwojkv("0d") .. _gf204) or (_gf204 .. _wwojkv("52") .. _gf176[_gf204])
+            _gf177[_gf205] = true
+
+            _gf178[#_gf178 + 1] = {
+                uid     = _gf200,
+                k       = _gf204,
+                nameKey = _gf53(_gf203),
+                catKey  = _gf201 and _gf53(_gf201) or _ibncf(""),
+                areaId  = _gf199.AreaId,
+                display = tostring(_gf203),
+                tier    = _gf202 and _gf113(_gf202.Rarity) or nil,
+            }
+         _jv67 = 0 end end 
+    end
+
+    local _jv68 = 1 while _jv68 ~= 0 do if _jv68 == 1 then if  _gf10.DEBUG_PRINT  then _jv68 = 2 else _jv68 = 0 end elseif _jv68 == 2 then 
+        local _gf206 = 0
+        for _gf207, _gf208 in pairs(_gf176) do _gf206 = _gf206 + _gf208 end
+        print(_wwojkv("2adbf9d3435b0666f0b96dfd69fb090c11c58754"), #_gf181, _wwojkv("12f1cbfa177a271e"), _gf206)
+        for _gf209, _gf210 in pairs(_gf176) do print(_wwojkv("2adbf9d3435b0666f0b96dfd78f11f0d17"), _gf209, _gf210) end
+     _jv68 = 0 end end 
+
+    return _gf176, _gf177, true, _gf178
+end
+
+
+
+
+
+
+local _gf211 = {}
+
+task.spawn(function()
+    while _gf4() do
+        local _gf212 = table.remove(_gf211, 1)
+        local _jv69 = 1 while _jv69 ~= 0 do if _jv69 == 1 then if  _gf212  then _jv69 = 2 else _jv69 = 3 end elseif _jv69 == 2 then 
+            local _gf213, _gf214
+            local _gf215 = _gf10.CLAIM_PER_SERVER and (tostring(game.JobId) .. _wwojkv("2e")) or _wwojkv("")
+            local _jv70 = 1 while _jv70 ~= 0 do if _jv70 == 1 then if  _gf10.CLAIM_BY_NAME  then _jv70 = 2 else _jv70 = 3 end elseif _jv70 == 2 then 
+                _gf213 = _wwojkv("14f9d9cb") .. _gf215 .. _gf212.name .. _wwojkv("2e") .. tostring(_gf212.location or _wwojkv(""))
+                _gf214 = _gf10.CLAIM_NAME_TTL
+             _jv70 = 0 elseif _jv70 == 3 then 
+                local _gf216 = (_gf212.uid and _gf212.uid ~= _wwojkv("")) and _gf212.uid or _gf212.name
+                _gf213 = _wwojkv("14f9d9cb") .. _gf215 .. _gf216
+                _gf214 = 1800
+             _jv70 = 0 end end 
+
+            local _gf217 = false
+            local _gf218 = _gf10.RELAY_TO_BOT and _gf64(_gf5.Debug)
+            local _jv71 = 1 while _jv71 ~= 0 do if _jv71 == 1 then if  _gf218  then _jv71 = 2 else _jv71 = 0 end elseif _jv71 == 2 then 
+                for _gf219 = 1, _gf10.RELAY_RETRIES do
+                    local _gf220, _gf221 = pcall(_gf154, _gf212.name, _gf212.tier, _gf212.location, _gf212.uid, _gf212.display)
+                    _gf217 = _gf220 and _gf221 == true
+                    if _gf217 then break end
+                    task.wait(2)
+                end
+                _gf90(string.format(_wwojkv("23dbf2d53a3f665785d30efd79f11e434b848747"), tostring(_gf212.name),
+                    _gf217 and _wwojkv("02fbd0e0") or (_gf10.FALLBACK_TO_WEBHOOKS and _ibncf("37dff7d8265b6f04d08d59b37cbe1e0b06819b02b95f1822c3ba94c067d8e1f313f6d1fb083f3345d196")
+                        or _ibncf("37dff7d8265b6f04ebb164fd68fb04174389b22f9133390fe198a6b403a7c1d333d6f1db284c634dd6de5fbb7db7"))))
+                local _jv72 = 1 while _jv72 ~= 0 do if _jv72 == 1 then if  _gf217  then _jv72 = 2 else _jv72 = 0 end elseif _jv72 == 2 then  task.wait(_gf10.ALERT_SEND_GAP)  _jv72 = 0 end end 
+             _jv71 = 0 end end 
+
+            
+            local _jv73 = 1 while _jv73 ~= 0 do if _jv73 == 1 then if  not _gf217 and (_gf10.FALLBACK_TO_WEBHOOKS or not _gf218)  then _jv73 = 2 else _jv73 = 0 end elseif _jv73 == 2 then 
+                local _gf222, _gf223 = _gf39(_gf213, _gf214)
+                _gf90(string.format(_wwojkv("32d2ffdd2e3f665785d30efd3eed4a4b46d2dd4eb61a0273c2f68a80"),
+                    tostring(_gf212.name), _gf222 and _wwojkv("22dbf0d0") or _wwojkv("22d5f7c4"), tostring(_gf223), _gf213:sub(1, 80)))
+
+                local _jv74 = 1 while _jv74 ~= 0 do if _jv74 == 1 then if  _gf222  then _jv74 = 2 else _jv74 = 0 end elseif _jv74 == 2 then 
+                    pcall(_gf142, _gf212.name, _gf212.tier, _gf212.location, _gf212.display)
+                    task.wait(_gf10.ALERT_SEND_GAP)
+                 _jv74 = 0 end end 
+             _jv73 = 0 end end 
+         _jv69 = 0 elseif _jv69 == 3 then 
+            task.wait(0.05)
+         _jv69 = 0 end end 
+    end
+end)
+
+local _gf224  = {}   
+local _gf225   = {}   
+local _gf226       = _gf1.WORST_ALERTED      
+local _gf227  = _gf1.WORST_ALERTED_NU   
+local _gf228 = true
+
+local function _gf229(_gf230)
+    local _gf231 = os.clock()
+    local _gf232 = {}
+    local _gf233 = {}
+
+    for _gf234, _gf235 in ipairs(_gf230) do
+        
+        local _gf236 = _gf235.tier and { name = _gf235.display:lower(), tier = _gf235.tier } or nil
+
+        local _jv75 = 1 while _jv75 ~= 0 do if _jv75 == 1 then if  _gf236  then _jv75 = 2 else _jv75 = 0 end elseif _jv75 == 2 then 
+            local _gf237 = false
+            _gf233[(_gf235.uid ~= _wwojkv("")) and _gf235.uid or (_wwojkv("1ff1ebfd0725") .. _gf236.name)] = _gf236.name
+
+            local _jv76 = 1 while _jv76 ~= 0 do if _jv76 == 1 then if  _gf235.uid ~= _ibncf("")  then _jv76 = 2 else _jv76 = 3 end elseif _jv76 == 2 then 
+                local _jv77 = 1 while _jv77 ~= 0 do if _jv77 == 1 then if  _gf226[_gf235.uid] == nil  then _jv77 = 2 else _jv77 = 0 end elseif _jv77 == 2 then  _gf237 = true  _jv77 = 0 end end 
+                _gf226[_gf235.uid] = _gf231
+             _jv76 = 0 elseif _jv76 == 3 then 
+                
+                local _gf238 = (_gf232[_gf236.name] or 0) + 1
+                _gf232[_gf236.name] = _gf238
+
+                local _jv78 = 1 while _jv78 ~= 0 do if _jv78 == 1 then if  _gf238 > (_gf227[_gf236.name] or 0)  then _jv78 = 2 else _jv78 = 0 end elseif _jv78 == 2 then 
+                    _gf227[_gf236.name] = _gf238
+                    _gf237 = true
+                 _jv78 = 0 end end 
+             _jv76 = 0 end end 
+
+            local _jv79 = 1 while _jv79 ~= 0 do if _jv79 == 1 then if  _gf237 and (_gf10.ALERT_EXISTING_ON_START or not _gf228)  then _jv79 = 2 else _jv79 = 0 end elseif _jv79 == 2 then 
+                local _gf239 = _gf106[_gf235.k] or _gf106[_gf235.nameKey] or _gf133(_gf235.areaId)
+
+                _gf211[#_gf211 + 1] = {
+                    name     = _gf236.name,
+                    display  = _gf235.display,
+                    tier     = _gf236.tier,
+                    location = _gf239,
+                    uid      = _gf235.uid,
+                }
+
+                print(_wwojkv("2adbf9d33e3f3145d79b10ae6bf11e1706c5ce"), _gf236.name, _ibncf("59") .. _gf236.tier .. _wwojkv("58"))
+                _gf90(string.format(_ibncf("5bb4ffd8264d170e8fde15ae3bb64f104a818107b9421b6bd1b3d9813e9df7ab54ed9ef80c7c7e01d6de58bc7fcb03075e8487"),
+                    _gf236.name, _gf236.tier, _gf235.uid ~= _wwojkv("") and _gf235.uid or _wwojkv("3fd1f0d1"),
+                    tostring(_gf235.areaId), tostring(_gf239), tostring(_gf235.uid ~= _wwojkv(""))))
+             _jv79 = 0 end end 
+         _jv75 = 0 end end 
+    end
+
+    _gf228 = false
+
+    
+    for _gf240, _gf241 in pairs(_gf225) do
+        local _jv80 = 1 while _jv80 ~= 0 do if _jv80 == 1 then if  not _gf233[_gf240]  then _jv80 = 2 else _jv80 = 0 end elseif _jv80 == 2 then 
+            _gf90(string.format(_wwojkv("27dff0dd3057066085db43fd70fb135e0384870e"), tostring(_gf241), tostring(_gf240)))
+         _jv80 = 0 end end 
+    end
+    for _gf242, _gf243 in pairs(_gf233) do
+        local _jv81 = 1 while _jv81 ~= 0 do if _jv81 == 1 then if  not _gf225[_gf242] and _gf224[_gf242]  then _jv81 = 2 else _jv81 = 0 end elseif _jv81 == 2 then 
+            _gf90(string.format(_ibncf("23dbffc4335a0276e0ba10f868be01061a9c944bae1f"), tostring(_gf243), tostring(_gf242)))
+         _jv81 = 0 end end 
+        _gf224[_gf242] = true
+    end
+    _gf225 = _gf233
+
+    
+    for _gf244, _gf245 in pairs(_gf226) do
+        local _jv82 = 1 while _jv82 ~= 0 do if _jv82 == 1 then if  _gf231 - _gf245 > _gf10.ALERT_FORGET_SECONDS  then _jv82 = 2 else _jv82 = 0 end elseif _jv82 == 2 then  _gf226[_gf244] = nil  _jv82 = 0 end end 
+    end
+    for _gf246 in pairs(_gf227) do
+        local _jv83 = 1 while _jv83 ~= 0 do if _jv83 == 1 then if  not _gf232[_gf246]  then _jv83 = 2 else _jv83 = 0 end elseif _jv83 == 2 then  _gf227[_gf246] = nil  _jv83 = 0 end end 
+    end
+end
+
+
+
+
+
+
+local function _gf247()
+    local _gf248     = _gf19.LocalPlayer and _gf19.LocalPlayer:FindFirstChild(_wwojkv("21f2dfed066d0451cc"))
+    local _gf249    = _gf248 and _gf248:FindFirstChild(_ibncf("35ecedf7117e2e46c99b64af7afa0f2a0d"))
+    local _gf250   = _gf249 and _gf249:FindFirstChild(_wwojkv("35ecedf7117e2e46c99b64af7afa0f2a0dec9507b3"))
+    local _gf251 = _gf250 and _gf250:FindFirstChild(_wwojkv("32ebcce606713761c29979b37df1220c0fc5911c"))
+    local _jv84 = 1 while _jv84 ~= 0 do if _jv84 == 1 then if  not _gf251  then _jv84 = 2 else _jv84 = 0 end elseif _jv84 == 2 then  return nil end end 
+
+    local _gf252 = _gf251:FindFirstChild(_wwojkv("34f9d9da027226"))
+    local _jv85 = 1 while _jv85 ~= 0 do if _jv85 == 1 then if  not (_gf252 and _gf252:IsA(_ibncf("25fbc6e02f7e2141c9")))  then _jv85 = 2 else _jv85 = 0 end elseif _jv85 == 2 then  return nil end end 
+
+    
+    local _gf253 = _gf61(_gf252.Text)
+    _gf253 = _gf253:gsub(_wwojkv("54ed94d602712d41d7db43f73f"), _ibncf(""))
+    local _jv86 = 1 while _jv86 ~= 0 do if _jv86 == 1 then if  _gf253 == _wwojkv("")  then _jv86 = 2 else _jv86 = 0 end elseif _jv86 == 2 then  return nil end end 
+
+    
+    local _gf254 = nil
+    for _gf255, _gf256 in ipairs(_gf251:GetDescendants()) do
+        local _jv87 = 1 while _jv87 ~= 0 do if _jv87 == 1 then if  _gf256:IsA(_ibncf("25fbc6e02f7e2141c9"))  then _jv87 = 2 else _jv87 = 0 end elseif _jv87 == 2 then 
+            local _gf257 = _gf61(_gf256.Text)
+            if _gf257:lower():find(_ibncf("03f1caf5177a3004cc90")) then
+                local _gf258 = tonumber(_gf257:match(_wwojkv("59bbdabf4a3a300ecd"))) or 0
+                local _gf259 = tonumber(_gf257:match(_wwojkv("59bbdabf4a3a300ec8"))) or 0
+                local _gf260 = tonumber(_gf257:match(_wwojkv("59bbdabf4a3a300ed6"))) or 0
+                if _gf258 + _gf259 + _gf260 > 0 then _gf254 = _gf258 * 3600 + _gf259 * 60 + _gf260 end
+                break
+            end
+         _jv87 = 0 end end 
+    end
+
+    return _gf253, _gf254
+end
+
+
+
+
+
+local function _gf261(_gf262, _gf263)
+    local _gf264 = {}
+    for _gf265, _gf266 in pairs(_gf262) do _gf264[_gf265] = _gf266 end
+
+    local _jv88 = 1 while _jv88 ~= 0 do if _jv88 == 1 then if  _gf263  then _jv88 = 2 else _jv88 = 0 end elseif _jv88 == 2 then  _gf264._age = _gf263  _jv88 = 0 end end 
+
+    
+    local _gf267, _gf268, _gf269 = pcall(_gf247)
+    local _jv89 = 1 while _jv89 ~= 0 do if _jv89 == 1 then if  _gf267 and _gf268  then _jv89 = 2 else _jv89 = 0 end elseif _jv89 == 2 then 
+        _gf264._scramble = _gf268
+        local _jv90 = 1 while _jv90 ~= 0 do if _jv90 == 1 then if  _gf269  then _jv90 = 2 else _jv90 = 0 end elseif _jv90 == 2 then  _gf264._scramble_left = _gf269  _jv90 = 0 end end 
+     _jv89 = 0 end end 
+
+    
+    local _gf270 = _gf49()
+    local _jv91 = 1 while _jv91 ~= 0 do if _jv91 == 1 then if  _gf270  then _jv91 = 2 else _jv91 = 0 end elseif _jv91 == 2 then 
+        _gf264._butterfly = 1
+        _gf264._butterfly_left = _gf270
+     _jv91 = 0 end end 
+
+    
+    local _gf271 = _gf51()
+    local _jv92 = 1 while _jv92 ~= 0 do if _jv92 == 1 then if  _gf271  then _jv92 = 2 else _jv92 = 0 end elseif _jv92 == 2 then 
+        _gf264._race = 1
+        _gf264._race_left = _gf271
+     _jv92 = 0 end end 
+
+    local _gf272 = _ibncf("34d9f9d0224b02") .. _gf17:JSONEncode(_gf264)
+
+    local _jv93 = 1 while _jv93 ~= 0 do if _jv93 == 1 then if  #_gf272 > 1990  then _jv93 = 2 else _jv93 = 0 end elseif _jv93 == 2 then 
+        warn(_ibncf("2adbf9d343590661e1a310ad7ae7060c02c5d41ab2105b22cdbd9ec064") .. #_gf272 .. _wwojkv("51fdd6f5116c6a"))
+        return
+    end end 
+
+    _gf82(_gf5.Feed, { username = _ibncf("14f9d9b9057a2640"), content = _gf272 })
+end
+
+
+
+
+local function _gf273(_gf274)
+    local _gf275 = {}
+    for _gf276, _gf277 in pairs(_gf274) do _gf275[_gf276] = _gf277 end
+    return _gf275
+end
+
+local function _gf278(_gf279)
+    local _gf280 = {}
+    for _gf281, _gf282 in pairs(_gf279) do _gf280[#_gf280 + 1] = _gf281 .. _ibncf("4b") .. _gf282 end
+    table.sort(_gf280)
+    return table.concat(_gf280, _ibncf("0d"))
+end
+
+local function _gf283(_gf284, _gf285)
+    local _gf286, _gf287 = 0, 0
+    for _gf288 in pairs(_gf284) do local _jv94 = 1 while _jv94 ~= 0 do if _jv94 == 1 then if  not _gf285[_gf288]  then _jv94 = 2 else _jv94 = 0 end elseif _jv94 == 2 then  _gf286  = _gf286  + 1  _jv94 = 0 end end  end
+    for _gf289 in pairs(_gf285) do local _jv95 = 1 while _jv95 ~= 0 do if _jv95 == 1 then if  not _gf284[_gf289]  then _jv95 = 2 else _jv95 = 0 end elseif _jv95 == 2 then  _gf287 = _gf287 + 1  _jv95 = 0 end end  end
+    return _gf286, _gf287
+end
+
+local function _gf290(_gf291)
+    local _gf292, _gf293 = {}, 0
+
+    for _gf294, _gf295 in pairs(_gf291) do
+        local _gf296 = _gf106[_gf294]
+        local _jv96 = 1 while _jv96 ~= 0 do if _jv96 == 1 then if  _gf296  then _jv96 = 2 else _jv96 = 3 end elseif _jv96 == 2 then 
+            _gf292[_gf296] = (_gf292[_gf296] or 0) + _gf295
+         _jv96 = 0 elseif _jv96 == 3 then 
+            _gf293 = _gf293 + _gf295
+         _jv96 = 0 end end 
+    end
+
+    local _gf297 = 0
+    for _gf298, _gf299 in ipairs(_gf11) do
+        _gf297 = _gf297 + math.max(0, _gf10.EGGS_PER_ZONE - (_gf292[_gf299] or 0))
+    end
+
+    return _gf297 <= _gf293
+end
+
+
+
+
+task.spawn(function()
+    local _gf300, _gf301 = {}, nil
+    local _gf302, _gf303 = nil, 0
+    local _gf304, _gf305 = false, 0
+    local _gf306, _gf307 = nil, 0
+
+    
+    local _gf308, _gf309, _gf310 = nil, 0, nil
+
+    while _gf4() do
+        pcall(function()
+            local _gf311, _gf312, _gf313, _gf314 = _gf175()
+            local _jv97 = 1 while _jv97 ~= 0 do if _jv97 == 1 then if  not _gf313  then _jv97 = 2 else _jv97 = 0 end elseif _jv97 == 2 then  return end end 
+
+            
+            local _gf315, _gf316 = pcall(_gf229, _gf314)
+            local _jv98 = 1 while _jv98 ~= 0 do if _jv98 == 1 then if  not _gf315  then _jv98 = 2 else _jv98 = 0 end elseif _jv98 == 2 then  warn(_wwojkv("2adbf9d33e3f3145d79b10be73fb090843c79507b11a1f7482") .. tostring(_gf316))  _jv98 = 0 end end 
+
+            local _gf317 = os.clock()
+
+            
+            
+            local _jv99 = 1 while _jv99 ~= 0 do if _jv99 == 1 then if  _gf308 == nil  then _jv99 = 2 else _jv99 = 3 end elseif _jv99 == 2 then 
+                _gf308, _gf309 = _gf312, _gf317
+             _jv99 = 0 elseif _jv99 == 3 then 
+                local _gf318, _gf319 = _gf283(_gf308, _gf312)
+
+                local _jv100 = 1 while _jv100 ~= 0 do if _jv100 == 1 then if  _gf319 >= _gf10.CYCLE_NEW_EGGS
+                    and (_gf310 == nil or _gf317 - _gf310 > _gf10.CYCLE_MIN_GAP)
+                 then _jv100 = 2 elseif  _gf317 - _gf309 >= _gf10.CYCLE_REF_SECS  then _jv100 = 3 else _jv100 = 0 end elseif _jv100 == 2 then 
+                    _gf310 = _gf317
+                    _gf308, _gf309 = _gf312, _gf317
+                    print(_wwojkv("2adbf9d33e3f2d41d2de55ba7cbe091a00cd914eb91a0f2bc1a79c84"))
+                 _jv100 = 0 elseif _jv100 == 3 then 
+                    _gf308, _gf309 = _gf312, _gf317
+                 _jv100 = 0 end end 
+             _jv99 = 0 end end 
+
+            local _jv101 = 1 while _jv101 ~= 0 do if _jv101 == 1 then if  _gf302 == nil  then _jv101 = 2 else _jv101 = 3 end elseif _jv101 == 2 then 
+                _gf302, _gf303 = _gf312, _gf317
+                _gf300, _gf301 = _gf273(_gf311), _gf317
+             _jv101 = 0 elseif _jv101 == 3 then 
+                local _gf320, _gf321 = _gf283(_gf302, _gf312)
+
+                
+                
+                local _gf322 = _gf321 >= _gf10.RESET_IF_CHANGED
+                local _gf323 = _gf301 ~= nil and (_gf317 - _gf301) < _gf10.REROLL_LOCKOUT
+
+                local _jv102 = 1 while _jv102 ~= 0 do if _jv102 == 1 then if  _gf322 and not _gf323  then _jv102 = 2 else _jv102 = 3 end elseif _jv102 == 2 then 
+                    _gf300, _gf301 = _gf273(_gf311), _gf317
+                    _gf304, _gf305 = true, _gf317
+                    _gf302, _gf303 = _gf312, _gf317
+                 _jv102 = 0 elseif _jv102 == 3 then 
+                    for _gf324, _gf325 in pairs(_gf311) do
+                        local _jv103 = 1 while _jv103 ~= 0 do if _jv103 == 1 then if  _gf325 > (_gf300[_gf324] or 0)  then _jv103 = 2 else _jv103 = 0 end elseif _jv103 == 2 then  _gf300[_gf324] = _gf325  _jv103 = 0 end end 
+                    end
+                    local _jv104 = 1 while _jv104 ~= 0 do if _jv104 == 1 then if  _gf317 - _gf303 >= _gf10.WINDOW_SECONDS  then _jv104 = 2 else _jv104 = 0 end elseif _jv104 == 2 then 
+                        _gf302, _gf303 = _gf312, _gf317
+                     _jv104 = 0 end end 
+                 _jv102 = 0 end end 
+             _jv101 = 0 end end 
+
+            local _gf326 = false
+
+            local _jv105 = 1 while _jv105 ~= 0 do if _jv105 == 1 then if  _gf304  then _jv105 = 2 else _jv105 = 0 end elseif _jv105 == 2 then 
+                local _jv106 = 1 while _jv106 ~= 0 do if _jv106 == 1 then if  _gf290(_gf300) or (_gf317 - _gf305) >= _gf10.SETTLE_TIMEOUT  then _jv106 = 2 else _jv106 = 3 end elseif _jv106 == 2 then 
+                    _gf304, _gf326 = false, true
+                 _jv106 = 0 elseif _jv106 == 3 then 
+                    return
+                end end 
+             _jv105 = 0 end end 
+
+            local _gf327 = _gf10.LATCH_ENABLED
+                and _gf301 ~= nil
+                and (_gf317 - _gf301) < _gf10.LATCH_SECONDS
+
+            local _gf328 = _gf273(_gf327 and _gf300 or _gf311)
+            local _gf329   = _gf278(_gf328)
+
+            
+            local _gf330, _gf331 = pcall(_gf247)
+            local _jv107 = 1 while _jv107 ~= 0 do if _jv107 == 1 then if  _gf330 and _gf331  then _jv107 = 2 else _jv107 = 0 end elseif _jv107 == 2 then  _gf329 = _gf329 .. _wwojkv("0deddde602722148c0c4") .. _gf331  _jv107 = 0 end end 
+            local _jv108 = 1 while _jv108 ~= 0 do if _jv108 == 1 then if  _gf49()  then _jv108 = 2 else _jv108 = 0 end elseif _jv108 == 2 then  _gf329 = _gf329 .. _wwojkv("0dfccbe0177a3142c9870aec")  _jv108 = 0 end end 
+            local _jv109 = 1 while _jv109 ~= 0 do if _jv109 == 1 then if  _gf51()       then _jv109 = 2 else _jv109 = 0 end elseif _jv109 == 2 then  _gf329 = _gf329 .. _wwojkv("0decdff7062572")  _jv109 = 0 end end 
+
+            local _gf332 = _gf329 ~= _gf306
+            local _gf333    = (_gf317 - _gf307) >= _gf10.HEARTBEAT
+
+            local _jv110 = 1 while _jv110 ~= 0 do if _jv110 == 1 then if  ((_gf332 or _gf326) and (_gf317 - _gf307) >= _gf10.MIN_SEND_GAP) or _gf333  then _jv110 = 2 else _jv110 = 0 end elseif _jv110 == 2 then 
+                _gf306    = _gf329
+                _gf307 = _gf317
+                _gf261(_gf328, _gf310 and math.floor(_gf317 - _gf310) or nil)
+             _jv110 = 0 end end 
+        end)
+
+        task.wait(_gf10.CHECK_INTERVAL)
+    end
+end)
+
+
+
+
+
+
+
+local _gf334 = 0
+
+local function _gf335(_gf336, _gf337, _gf338)
+    local _gf339, _gf340, _gf341, _gf342
+
+    local _jv111 = 1 while _jv111 ~= 0 do if _jv111 == 1 then if  _gf338  then _jv111 = 2 else _jv111 = 3 end elseif _jv111 == 2 then 
+        _gf339  = _ibncf("8101181f433f0171f1aa758f5dd2334321edbb21905f3e00e696bdc06c080930fa")
+        _gf340   = _wwojkv("5bcad6f1437d3650d19b42bb77f70f1043c99518b85f1d22cda497c02d8ff7ef5b")
+        _gf341  = 0x808080
+        _gf342 = {
+            { name = _ibncf("8101181f435a3541cb8a"),   value = _wwojkv("5bb4fce1176b2656c39249fd59f2050c0e8bde"), inline = true },
+            { name = _ibncf("930332b4306b2250d08d"),  value = _ibncf("5bb4f8fd0d76304cc09a1af7"),        inline = true },
+            { name = _ibncf("93110f7bdb906377d19f42a97efa"), value = _ibncf("5bb482e059") .. _gf336 .. _ibncf("4bcc80be49"), inline = true },
+            { name = _ibncf("931225b426510761e1"),   value = _wwojkv("5bb4fbfa077a2704998a0a") .. _gf337 .. _wwojkv("4bcc80be493f6b18d1c4") .. _gf337 .. _ibncf("4bea80bd"), inline = false },
+        }
+     _jv111 = 0 elseif _jv111 == 3 then 
+        _gf339  = _wwojkv("8101181f433f0171f1aa758f5dd2334321edbb21905f3a0df69aafa56cd86609d715")
+        _gf340   = _ibncf("5bdf9ee7147e3149859156fd79eb1e1706d39202b41a086ed0bc988d6c8cfef351eddbe6157a31578f")
+        _gf341  = 0xFF69B4
+        _gf342 = {
+            { name = _ibncf("8101181f435a3541cb8a"),     value = _ibncf("5bb4fce1176b2656c39249fd59f2050c0e8bde"), inline = true },
+            { name = _wwojkv("93023bb4306b2250d08d"),    value = _ibncf("5bb4fff7177635418fd4"),          inline = true },
+            { name = _wwojkv("93110f7bdb906377d19f42a97efa"),   value = _ibncf("5bb482e059") .. _gf336 .. _ibncf("4bcc80be49"), inline = true },
+            { name = _wwojkv("93110db437560e6185b2759b4f"), value = _wwojkv("5bb4fafd107e3354c09f42ae3ba21e59") .. _gf337 .. _wwojkv("4bcc80be493f6b18d1c4") .. _gf337 .. _ibncf("4bea80bd"), inline = false },
+        }
+     _jv111 = 0 end end 
+
+    return {
+        title       = _gf339,
+        description = _gf340,
+        color       = _gf341,
+        thumbnail   = { url = _gf12.IMAGE },
+        fields      = _gf342,
+        footer      = _gf66(_ibncf("22fbdde6066b6365c99b42a9")),
+        timestamp   = _gf68(),
+    }
+end
+
+local function _gf343(_gf344, _gf345)
+    local _jv112 = 1 while _jv112 ~= 0 do if _jv112 == 1 then if  not _gf64(_gf5.Butterfly)  then _jv112 = 2 else _jv112 = 0 end elseif _jv112 == 2 then 
+        warn(_ibncf("2adccbe0177a3142c9876dfd6cfb080b0cce9f4eb016083dcbbd9ec0238ab6ff1fe8dff80a7b"))
+        return
+    end end 
+
+    local _gf346 = _gf344 + _gf345
+
+    
+    
+    task.spawn(function()
+        local _gf347 = _gf10.RELAY_TO_BOT and _gf64(_gf5.Debug)
+        local _gf348 = false
+        local _jv113 = 1 while _jv113 ~= 0 do if _jv113 == 1 then if  _gf347  then _jv113 = 2 else _jv113 = 0 end elseif _jv113 == 2 then 
+            for _gf349 = 1, _gf10.RELAY_RETRIES do
+                _gf348 = _gf163(_gf344, _gf346)
+                if _gf348 then break end
+                task.wait(2)
+            end
+         _jv113 = 0 end end 
+        _gf90(_ibncf("23dbf2d53a3f2151d18a55af7df2134301cd9b01b05f567082b196946cd0") .. (_gf348 and _ibncf("02fbd0e0") or ((_gf347 and not _gf10.FALLBACK_TO_WEBHOOKS) and _ibncf("37dff7d8265b6f04ebb164fd68fb04174389b22f9133390fe198a6b403a7c1d333d6f1db284c634dd6de5fbb7db7") or _wwojkv("37dff7d8265b634bd7de5fbb7db24a1610c89a09fd0b132b82bc95846c8ff3f419f1d1ff437c2c54dc"))) .. _wwojkv("58"))
+        local _jv114 = 1 while _jv114 ~= 0 do if _jv114 == 1 then if  _gf348 or (_gf347 and not _gf10.FALLBACK_TO_WEBHOOKS)  then _jv114 = 2 else _jv114 = 0 end elseif _jv114 == 2 then  return end end 
+        _gf93({
+            username   = _gf8.NAME,
+            avatar_url = (_gf8.AVATAR ~= _wwojkv("")) and _gf8.AVATAR or nil,
+            content    = _ibncf("5bb4fce1176b2656c39249fd59f2050c0e8bde4eb70a083a82a08d813e8cf3f250"),
+            allowed_mentions = { parse = {} },
+            embeds     = { _gf335(_gf344, _gf346, false) },
+        }, math.max(_gf346 - os.time(), 0) + 1, function()
+            return {
+                content = _ibncf("5bb4fce1176b2656c39249fd59f2050c0e8bde4eb51e086ec7bd9d8528d6"),
+                allowed_mentions = { parse = {} },
+                embeds  = { _gf335(_gf344, _gf346, true) },
+            }
+        end)
+
+        
+        
+        local _gf350 = _gf72(_ibncf("21d1edc0"), _gf5.Butterfly .. _wwojkv("4ee9dffd17223756d09b"), {
+            username   = _gf8.NAME,
+            avatar_url = (_gf8.AVATAR ~= _wwojkv("")) and _gf8.AVATAR or nil,
+            content    = _wwojkv("4dde98") .. _gf6.Butterfly .. _wwojkv("4fbe94be216a3750c08c56b162be280f0cce9944f75f113bd1a7d9933899e4e214fa9f"),
+            allowed_mentions = { roles = { _gf6.Butterfly } },
+            embeds     = { _gf335(_gf344, _gf346, false) },
+        }, 4)
+
+        local _gf351
+        local _jv115 = 1 while _jv115 ~= 0 do if _jv115 == 1 then if  _gf350  then _jv115 = 2 else _jv115 = 0 end elseif _jv115 == 2 then 
+            pcall(function() _gf351 = _gf17:JSONDecode(_gf350.Body).id end)
+         _jv115 = 0 end end 
+
+        local _jv116 = 1 while _jv116 ~= 0 do if _jv116 == 1 then if  not _gf351  then _jv116 = 2 else _jv116 = 0 end elseif _jv116 == 2 then 
+            warn(_ibncf("2adccbe0177a3142c9876dfd78f11f0f07819a01a95f1c2bd6f394853f8bf7f114bed7f04f3f264ac1de55b972ea4a1008c8841eb81b"))
+            return
+        end end 
+
+        
+        task.wait(math.max(_gf346 - os.time(), 0) + 1)
+
+        local _gf352 = _gf72(_ibncf("21dfead72b"), _gf5.Butterfly .. _ibncf("5ef3dbe7107e2441d6d1") .. _gf351, {
+            content = _ibncf("5bb4fce1176b2656c39249fd59f2050c0e8bde4eb51e086ec7bd9d8528d6"),
+            allowed_mentions = { parse = {} },
+            embeds  = { _gf335(_gf344, _gf346, true) },
+        }, 4)
+
+        local _jv117 = 1 while _jv117 ~= 0 do if _jv117 == 1 then if  _gf352  then _jv117 = 2 else _jv117 = 3 end elseif _jv117 == 2 then 
+            print(_ibncf("2adccbe0177a3142c9876dfd76fb191002c6914eb81b123ac7b7d99423d8f0ff1ff7cdfc067b"))
+         _jv117 = 0 elseif _jv117 == 3 then 
+            warn(_wwojkv("2adccbe0177a3142c9876dfd7efa031743c79507b11a1f"))
+         _jv117 = 0 end end 
+    end)
+end
+
+local function _gf353(_gf354, _gf355)
+    local _jv118 = 1 while _jv118 ~= 0 do if _jv118 == 1 then if  tostring(_gf354) ~= _gf12.EVENT  then _jv118 = 2 else _jv118 = 0 end elseif _jv118 == 2 then  return end end 
+
+    
+    
+    local _gf356 = tonumber(_gf355) or _gf12.DEFAULT_DURATION
+    _gf47 = os.time() + _gf356
+
+    local _gf357 = os.time()
+    local _jv119 = 1 while _jv119 ~= 0 do if _jv119 == 1 then if  _gf357 - _gf334 < _gf12.COOLDOWN  then _jv119 = 2 else _jv119 = 0 end elseif _jv119 == 2 then 
+        print(_ibncf("2adccbe0177a3142c9876dfd68f5031313c4904ef51c1421ceb7969722d1"))
+        return
+    end end 
+    _gf334 = _gf357
+
+    local _jv120 = 1 while _jv120 ~= 0 do if _jv120 == 1 then if  not _gf39(_wwojkv("13ebcae0066d2548dc"), _gf12.COOLDOWN)  then _jv120 = 2 else _jv120 = 0 end elseif _jv120 == 2 then 
+        print(_ibncf("2adccbe0177a3142c9876dfd7af005170bc4864ebc1c1821d7bd8dc02d94e4f310fac7b4107a2d50859744"))
+        return
+    end end 
+
+    _gf343(_gf357, _gf356)
+    _gf102({ type = _wwojkv("13ebcae0066d2548dc"), image = _gf12.IMAGE })
+    print(_wwojkv("2adccbe0177a3142c9876dfd7af20f111781870bb30b"))
+end
+
+local function _gf358(_gf359)
+    local _jv121 = 1 while _jv121 ~= 0 do if _jv121 == 1 then if  _gf359:IsA(_ibncf("23fbd3fb177a0652c09044")) and _gf359.Name == _ibncf("23db91d80a692661d39b5ea968b1280604c09a")  then _jv121 = 2 else _jv121 = 0 end elseif _jv121 == 2 then 
+        _gf359.OnClientEvent:Connect(_gf353)
+        print(_ibncf("2adccbe0177a3142c9876dfd73f1050806c5d4") .. _gf359:GetFullName())
+     _jv121 = 0 end end 
+end
+
+for _gf360, _gf361 in ipairs(_gf18:GetDescendants()) do _gf358(_gf361) end
+_gf18.DescendantAdded:Connect(_gf358)
+
+
+
+
+
+
+
+
+
+local _gf362 = _gf1.WORST_SEEN_UFO or {}   
+_gf1.WORST_SEEN_UFO = _gf362
+
+local function _gf363(_gf364)
+    local _jv122 = 1 while _jv122 ~= 0 do if _jv122 == 1 then if  not _gf4()  then _jv122 = 2 else _jv122 = 0 end elseif _jv122 == 2 then  return end end 
+    local _jv123 = 1 while _jv123 ~= 0 do if _jv123 == 1 then if  type(_gf364) ~= _wwojkv("05ffdcf806")  then _jv123 = 2 else _jv123 = 0 end elseif _jv123 == 2 then  return end end 
+
+    local _gf365 = _gf364.Event
+    local _jv124 = 1 while _jv124 ~= 0 do if _jv124 == 1 then if  type(_gf365) ~= _wwojkv("05ffdcf806") or _gf365.Id == nil or _gf365.Variant == nil  then _jv124 = 2 else _jv124 = 0 end elseif _jv124 == 2 then  return end end 
+
+    local _gf366        = tostring(_gf365.Id)
+    local _gf367    = tostring(_gf365.Variant)
+    local _gf368       = _gf367:lower()
+    local _gf369   = (_gf368 == _wwojkv("03fbd9e10f7e31") or _gf368 == _ibncf("1ff1ccf90273")) and _ibncf("1ff1ccf90273") or _wwojkv("03ffccf1")
+    local _gf370 = tonumber(_gf365.StartsAt) or os.time()
+    local _gf371    = tonumber(_gf365.EndsAt) or (_gf370 + 300)
+
+    local _gf372 = os.time()
+    local _jv125 = 1 while _jv125 ~= 0 do if _jv125 == 1 then if  _gf371 <= _gf372  then _jv125 = 2 else _jv125 = 0 end elseif _jv125 == 2 then  return end end        
+    local _jv126 = 1 while _jv126 ~= 0 do if _jv126 == 1 then if  _gf362[_gf366]  then _jv126 = 2 else _jv126 = 0 end elseif _jv126 == 2 then  return end end          
+    _gf362[_gf366] = _gf371
+
+    for _gf373, _gf374 in pairs(_gf362) do          
+        local _jv127 = 1 while _jv127 ~= 0 do if _jv127 == 1 then if  _gf374 < _gf372 - 3600  then _jv127 = 2 else _jv127 = 0 end elseif _jv127 == 2 then  _gf362[_gf373] = nil  _jv127 = 0 end end 
+    end
+
+    print(_ibncf("2acbf8db3e3f") .. _gf369 .. _wwojkv("51edd7f30b6b2a4ac2de18") .. _gf366 .. _ibncf("5dbed9f50e7a6357c48743fd3c") .. _gf367 .. _wwojkv("56b7"))
+
+    task.spawn(function()
+        local _jv128 = 1 while _jv128 ~= 0 do if _jv128 == 1 then if  not (_gf10.RELAY_TO_BOT and _gf64(_gf5.Debug))  then _jv128 = 2 else _jv128 = 0 end elseif _jv128 == 2 then 
+            warn(_ibncf("2acbf8db3e3f1161e9bf69824fd135212cf5d407ae5f1428c4f396926c8cfef351dadbf616786353c09c58b274f54a0a10819907ae0c1220c5ffd99323d8e2fe14beebd22c3f2248c08c44fd6cff19430dce804eae1a153a"))
+            return
+        end end 
+        local _gf375 = _gf167(_gf366, _gf369, _gf370, _gf371, _gf367)
+        _gf90(string.format(_ibncf("23dbf2d53a3f3642cade15ae3bb60d020ec4d418bc0d122fcca7d9c7698bb1bf51f7daa9466c63099bde52b26fbe42461088"),
+            _gf369, _gf367, _gf366, _gf375 and _ibncf("02fbd0e0") or _wwojkv("37dff7d8265b")))
+    end)
+end
+
+local function _gf376(_gf377)
+    local _jv129 = 1 while _jv129 ~= 0 do if _jv129 == 1 then if  _gf377:IsA(_ibncf("23fbd3fb177a0652c09044")) and _gf377.Name == _gf13.REMOTE  then _jv129 = 2 else _jv129 = 0 end elseif _jv129 == 2 then 
+        _gf377.OnClientEvent:Connect(_gf363)
+        print(_wwojkv("2acbf8db3e3f2b4bca9555b93b") .. _gf377:GetFullName())
+     _jv129 = 0 end end 
+end
+
+for _gf378, _gf379 in ipairs(_gf18:GetDescendants()) do _gf376(_gf379) end
+_gf18.DescendantAdded:Connect(_gf376)
+
+local _jv130 = 1 while _jv130 ~= 0 do if _jv130 == 1 then if  _gf10.TEST_MODE  then _jv130 = 2 else _jv130 = 0 end elseif _jv130 == 2 then 
+    task.delay(4, function()
+        _gf343(os.time(), _gf12.DEFAULT_DURATION)
+    end)
+ _jv130 = 0 end end 
+
+
+
+
+
+
+
+do
+    
+    local function _gf380()
+        local _gf381  = _gf19.LocalPlayer and _gf19.LocalPlayer:FindFirstChild(_ibncf("21f2dfed066d0451cc"))
+        local _gf382 = _gf381 and _gf381:FindFirstChild(_ibncf("39cbfa"))
+        local _jv131 = 1 while _jv131 ~= 0 do if _jv131 == 1 then if  not _gf382  then _jv131 = 2 else _jv131 = 0 end elseif _jv131 == 2 then  return nil end end 
+
+        for _gf383, _gf384 in ipairs({ _wwojkv("36ffd3f12b4a07"), _wwojkv("25ecdff00e762f6cd09a") }) do
+            local _gf385  = _gf382:FindFirstChild(_gf384)
+            local _gf386 = _gf385 and _gf385:FindFirstChild(_wwojkv("33f1cae00c72114dc29644"))
+            local _gf387 = _gf386 and _gf386:FindFirstChild(_ibncf("23ffddf137762e41d7"))
+            local _gf388  = _gf387 and _gf387:FindFirstChild(_wwojkv("27ffd2e106"))
+            local _jv132 = 1 while _jv132 ~= 0 do if _jv132 == 1 then if  _gf388 and _gf388:IsA(_wwojkv("25fbc6e02f7e2141c9"))  then _jv132 = 2 else _jv132 = 0 end elseif _jv132 == 2 then 
+                return (_gf388.Text:gsub(_ibncf("4dc5e0aa3e327d"), _wwojkv("")))
+            end end 
+        end
+        return nil
+    end
+
+    
+    local function _gf389()
+        local _gf390 = _gf380()
+        local _jv133 = 1 while _jv133 ~= 0 do if _jv133 == 1 then if  not _gf390 or not _gf390:lower():find(_wwojkv("03ffddf143762d"))  then _jv133 = 2 else _jv133 = 0 end elseif _jv133 == 2 then  return nil end end 
+
+        local _gf391, _gf392, _gf393 = _gf390:match(_wwojkv("59bbdabf4a256b01c1d519e724b64f074988"))
+        local _jv134 = 1 while _jv134 ~= 0 do if _jv134 == 1 then if  not (_gf391 and _gf392)  then _jv134 = 2 else _jv134 = 0 end elseif _jv134 == 2 then  return nil end end 
+
+        local _jv135 = 1 while _jv135 ~= 0 do if _jv135 == 1 then if  _gf393 ~= _wwojkv("")  then _jv135 = 2 else _jv135 = 0 end elseif _jv135 == 2 then 
+            return tonumber(_gf391) * 3600 + tonumber(_gf392) * 60 + tonumber(_gf393)
+        end end 
+        return tonumber(_gf391) * 60 + tonumber(_gf392)
+    end
+
+    
+    local function _gf394(_gf395, _gf396, _gf397, _gf398)
+        local _gf399 = {
+            name  = _ibncf("81012a154351067cf1de629c58d72424"),
+            value = _wwojkv("5bb4ede0026d375785c244e7") .. _gf397 .. _wwojkv("4bcc80be493f6b18d1c4") .. _gf397 .. _ibncf("4bea80bd"),
+            inline = false,
+        }
+        local _gf400 = { name = _wwojkv("81012d1943532c47c48a59b275"), value = _wwojkv("5bb4") .. _gf14.LOCATION .. _wwojkv("5bb4"), inline = false }
+
+        local _gf401, _gf402, _gf403, _gf404
+
+        local _jv136 = 1 while _jv136 ~= 0 do if _jv136 == 1 then if  _gf398  then _jv136 = 2 else _jv136 = 3 end elseif _jv136 == 2 then 
+            _gf401, _gf402, _gf403 = _wwojkv("81013115433f1165e6b77e9a3bdb3c262df5d43d893e291ae797d9c0bc671917"), _wwojkv("5bcad6f1436d2247c0de58bc68be0b0f11c4950aa45f192bc5a697ca"), _gf14.COLOR_CLOSED
+            _gf404 = {
+                { name = _ibncf("81013115435a3541cb8a"),   value = _wwojkv("5bb4ecf500762d438fd4"),          inline = true },
+                { name = _wwojkv("930332b4306b2250d08d"),  value = _ibncf("5bb4fff8117a2240dcde63a97aec1e06078bde"), inline = true },
+                { name = _ibncf("93110f7bdb906377d19f42a97efa"), value = _ibncf("5bb482e059") .. _gf395 .. _wwojkv("4bcc80be49"), inline = true },
+                _gf400, _gf399,
+            }
+         _jv136 = 0 elseif _jv136 == 3 then 
+            _gf401, _gf402, _gf403 = _wwojkv("81013115433f1165e6b77e9a3bdb3c262df5d43a94323e6e8223666fcd"), _ibncf("5bcad6f1436d2247c0de59ae3bf11a060d8dd404a8120b6ecbbdd8ca"), _gf14.COLOR_OPEN
+            _gf404 = {
+                { name = _ibncf("81013115435a3541cb8a"),       value = _ibncf("5bb4ecf500762d438fd4"),    inline = true },
+                { name = _ibncf("93023bb4306b2250d08d"),      value = _ibncf("5bb4ecf5007a636bd59b5ef731"), inline = true },
+                { name = _ibncf("93110db429702a4a859d5cb268fb19"), value = _wwojkv("5bb482e059") .. _gf396 .. _ibncf("4bcc80be49"), inline = true },
+                _gf400, _gf399,
+            }
+         _jv136 = 0 end end 
+
+        return {
+            title       = _gf401,
+            description = _gf402,
+            color       = _gf403,
+            thumbnail   = { url = _gf14.IMAGE },
+            fields      = _gf404,
+            footer      = _gf66(_wwojkv("23ffddfd0d786365c99b42a9")),
+            timestamp   = _gf68(),
+        }
+    end
+
+    
+    local _gf405 = 0
+
+    local function _gf406(_gf407)
+        local _gf408 = os.time()
+        local _jv137 = 1 while _jv137 ~= 0 do if _jv137 == 1 then if  _gf408 - _gf405 < _gf14.COOLDOWN  then _jv137 = 2 else _jv137 = 0 end elseif _jv137 == 2 then 
+            return 
+        end end 
+        _gf405 = _gf408
+
+        _gf407 = tonumber(_gf407) or (_gf408 + _gf14.JOIN)
+
+        
+        local _jv138 = 1 while _jv138 ~= 0 do if _jv138 == 1 then if  _gf407 < _gf408 or _gf407 > _gf408 + 600  then _jv138 = 2 else _jv138 = 0 end elseif _jv138 == 2 then 
+            _gf407 = _gf408 + _gf14.JOIN
+         _jv138 = 0 end end 
+
+        
+        _gf48 = _gf407
+
+        local _jv139 = 1 while _jv139 ~= 0 do if _jv139 == 1 then if  not _gf39(_wwojkv("03ffddf1"), _gf14.COOLDOWN)  then _jv139 = 2 else _jv139 = 0 end elseif _jv139 == 2 then 
+            print(_wwojkv("2accdff70a712473c09c58b274f5374302cf9b1ab51a096ec3b09a8f3996e2b610f2ccf1027b3a04d69b5ea93bf71e"))
+            return
+        end end 
+
+        _gf102({ type = _ibncf("03ffddf1"), location = _gf14.LOCATION, status = _ibncf("23ffddf143503341cb"), image = _gf14.IMAGE })
+
+        local _gf409   = _gf408
+        local _gf410 = _gf409 + _gf14.INTERVAL
+        print(_wwojkv("2accdff70a712473c09c58b274f5374311c0970bfd0c0f2fd0a79c846dd8e5f31ffad7fa043f2248c08c44"))
+
+        _gf93({
+            username   = _gf8.NAME,
+            avatar_url = _gf8.AVATAR,
+            content    = _wwojkv("5bb4ecf500762d4385bb46b875ea404943cb811da95f083ac3a18d8528d9b6dc1ef7d0b40d703405"),
+            allowed_mentions = { parse = {} },
+            embeds     = { _gf394(_gf409, _gf407, _gf410, false) },
+        }, math.max(0, _gf407 - os.time()) + 2, function()
+            local _gf411 = _gf410
+            local _gf412 = _gf389()
+            local _jv140 = 1 while _jv140 ~= 0 do if _jv140 == 1 then if  _gf412 and _gf412 > 0  then _jv140 = 2 else _jv140 = 0 end elseif _jv140 == 2 then  _gf411 = os.time() + _gf412  _jv140 = 0 end end 
+            return {
+                content = _ibncf("5bb4ecf500762d4385bb46b875ea404943c9951dfd1e173cc7b29d996c8be2f703eadbf04d"),
+                allowed_mentions = { parse = {} },
+                embeds  = { _gf394(_gf409, _gf407, _gf411, true) },
+            }
+        end)
+
+        local _gf413 = _gf72(_wwojkv("21d1edc0"), _gf5.Racing .. _wwojkv("4ee9dffd17223756d09b"), {
+            username   = _gf8.NAME,
+            avatar_url = _gf8.AVATAR,
+            content    = (_wwojkv("4dde98b11021630e8fac51be72f00d4326d79100a955516ec8a68a946c8be2f703eadbf0423f094bcc9010b374e94b")):format(_gf6.Racing),
+            allowed_mentions = { roles = { _gf6.Racing } },
+            embeds     = { _gf394(_gf409, _gf407, _gf410, false) },
+        }, 4)
+        local _jv141 = 1 while _jv141 ~= 0 do if _jv141 == 1 then if  not _gf413  then _jv141 = 2 else _jv141 = 0 end elseif _jv141 == 2 then  return end end 
+
+        local _gf414
+        pcall(function() _gf414 = _gf17:JSONDecode(_gf413.Body).id end)
+        local _jv142 = 1 while _jv142 ~= 0 do if _jv142 == 1 then if  not _gf414  then _jv142 = 2 else _jv142 = 0 end elseif _jv142 == 2 then 
+            warn(_wwojkv("2accdff70a712473c09c58b274f5374300ce8102b95f1521d6f39e8538d8fbf302eddff3063f2a4089de55b972ea4a1008c8841eb81b"))
+            return
+        end end 
+
+        
+        task.wait(math.max(0, _gf407 - os.time()) + 2)
+
+        
+        local _gf415 = _gf410
+        local _gf416 = _gf389()
+        local _jv143 = 1 while _jv143 ~= 0 do if _jv143 == 1 then if  _gf416 and _gf416 > 0  then _jv143 = 2 else _jv143 = 0 end elseif _jv143 == 2 then  _gf415 = os.time() + _gf416  _jv143 = 0 end end 
+
+        _gf72(_ibncf("21dfead72b"), _gf5.Racing .. _wwojkv("5ef3dbe7107e2441d6d1") .. _gf414, {
+            content = _ibncf("5bb4ecf500762d4385bb46b875ea404943c9951dfd1e173cc7b29d996c8be2f703eadbf04d"),
+            allowed_mentions = { parse = {} },
+            embeds  = { _gf394(_gf409, _gf407, _gf415, true) },
+        }, 4)
+    end
+
+    
+    local function _gf417(_gf418)
+        local _jv144 = 1 while _jv144 ~= 0 do if _jv144 == 1 then if  _gf418:IsA(_ibncf("23fbd3fb177a0652c09044")) and _gf418.Name == _ibncf("23db91d80a692661d39b5ea968b1280604c09a")  then _jv144 = 2 else _jv144 = 0 end elseif _jv144 == 2 then 
+            _gf418.OnClientEvent:Connect(function(_gf419, _gf420, _gf421)
+                local _jv145 = 1 while _jv145 ~= 0 do if _jv145 == 1 then if  tostring(_gf419) ~= _gf14.EVENT  then _jv145 = 2 else _jv145 = 0 end elseif _jv145 == 2 then  return end end 
+                local _gf422 = type(_gf421) == _ibncf("05ffdcf806") and _gf421.JoinEndsAt or nil
+                task.spawn(_gf406, _gf422)
+            end)
+            print(_wwojkv("2accdff70a712473c09c58b274f537430bce9b05b81b5b") .. _gf418:GetFullName())
+         _jv144 = 0 end end 
+    end
+
+    for _gf423, _gf424 in ipairs(_gf18:GetDescendants()) do _gf417(_gf424) end
+    _gf18.DescendantAdded:Connect(_gf417)
+
+    
+    workspace:GetAttributeChangedSignal(_ibncf("23ffddf1317e2f48dcac45b375f70404")):Connect(function()
+        local _jv146 = 1 while _jv146 ~= 0 do if _jv146 == 1 then if  workspace:GetAttribute(_wwojkv("23ffddf1317e2f48dcac45b375f70404")) == true  then _jv146 = 2 else _jv146 = 0 end elseif _jv146 == 2 then 
+            task.wait(0.5)
+            task.spawn(_gf406, workspace:GetAttribute(_wwojkv("23ffddf1317e2f48dcb45fb475db040710e080")))
+         _jv146 = 0 end end 
+    end)
+
+    
+    
+    task.spawn(function()
+        local _gf425 = false
+
+        while _gf4() do
+            local _gf426, _gf427 = pcall(_gf380)
+
+            
+            local _jv147 = 1 while _jv147 ~= 0 do if _jv147 == 1 then if  _gf426 and _gf427  then _jv147 = 2 else _jv147 = 0 end elseif _jv147 == 2 then 
+                local _gf428 = _gf427:lower():find(_wwojkv("03ffddf143703341cb"), 1, true) ~= nil
+                local _jv148 = 1 while _jv148 ~= 0 do if _jv148 == 1 then if  _gf428 and not _gf425  then _jv148 = 2 else _jv148 = 0 end elseif _jv148 == 2 then 
+                    task.spawn(_gf406, nil)
+                 _jv148 = 0 end end 
+                _gf425 = _gf428
+             _jv147 = 0 end end 
+
+            task.wait(0.5)
+        end
+    end)
+
+    local _gf429 = _gf389()
+    print(_wwojkv("2accdff70a712473c09c58b274f5374311d49a00b4111c60829d9c9838d8e4f712fb9efd0d3f")
+        .. (_gf429 and (math.floor(_gf429 / 60) .. _wwojkv("1cbe") .. _gf429 % 60 .. _ibncf("02")) or _wwojkv("4e")))
+end
+
+
+
+
+pcall(function()
+    local _jv149 = 1 while _jv149 ~= 0 do if _jv149 == 1 then if  _gf1.WORST_GUI  then _jv149 = 2 else _jv149 = 0 end elseif _jv149 == 2 then  _gf1.WORST_GUI:Destroy(); _gf1.WORST_GUI = nil  _jv149 = 0 end end 
+end)
+
+print(_wwojkv("2adbf9d33e3f3151cb9059b37cbf"))
