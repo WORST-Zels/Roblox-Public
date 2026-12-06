@@ -131,7 +131,7 @@ SPTS.MOVE_SUB = "Movement/Jump"
 SPTS.SUB_OPTIONS = { "Fist + Move/Jump", "Fist Strength", "Movement/Jump", "Psychic", "Chain", "None" }   -- every option (each Main Train shows its own part)
 SPTS.SUB_FOR = { ["Body Toughness"] = true, Fist = true }   -- Main Train options that have a Sub Train
 SPTS.subTrain = "Fist + Move/Jump"
-SPTS.BUILD = "nocache 27"   -- (shown in the Estimate check lines in Logs: tells which file you are running)
+SPTS.BUILD = "nocache 28"   -- (shown in the Estimate check lines in Logs: tells which file you are running)
 -- which Sub Train options each Main Train has
 SPTS.SUB_BY_MAIN = {
 	["Body Toughness"] = { "Fist + Move/Jump", "Fist Strength", "Movement/Jump", "Psychic", "Chain", "None" },
@@ -2089,7 +2089,7 @@ local HOP = (function()
 	-- AUTO EXECUTE: the hub is queued to run again after a teleport (server hop, auto rejoin...), loaded from SCRIPT_URL
 	-- (so it is always the newest version). Turning the toggle off writes autoexec.txt = 0 and the queued code then does nothing.
 	-- (the ROUTER file: it checks the account name, sets Special / Normal and loads the hub - so a hop or rejoin is checked again)
-	local SCRIPT_URL = "https://raw.githubusercontent.com/WORSTAsaiya/Serverhop/refs/heads/main/SPTS%20Loader"
+	local SCRIPT_URL = "https://raw.githubusercontent.com/WorstScripts/Scripts/refs/heads/main/loader.lua"
 	local autoExec = true
 	local function queueSelf()
 		local q = queue_on_teleport or queueonteleport or (syn and syn.queue_on_teleport) or (fluxus and fluxus.queue_on_teleport)
@@ -14917,6 +14917,9 @@ do
 
 	-- UPDATES box (under the log lines): every update we make, newest first. Add the next update at the TOP of SPTS.UPDATES.
 	SPTS.UPDATES = {
+		{ title = "Update 51  ·  6 Dec 2026", lines = {
+			"Auto Execute (after a server hop / rejoin) now loads the new loader: WorstScripts/Scripts/main/loader.lua (before: the old WORSTAsaiya address). The hub still adds ?t=time at the end so the executor does not reuse an old copy. Not tested in-game.",
+		} },
 		{ title = "Update 50  ·  6 Dec 2026", lines = {
 			"When the Hunt key runs out, EVERY toggle of the Hunt tab now switches off (Auto Kill, Pull enemies, Hidden and Spam Sphere), not just Auto Kill. Without Special or a running key, none of them can be switched on, and a saved ON (for example Spam Sphere after you execute again) is switched off at once instead of running. Not tested in-game.",
 		} },
